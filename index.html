@@ -88,7 +88,6 @@ label.rad .falt{width:6.5em;text-align:right}
 #nav .knapp[aria-current=page]{background:var(--panel2);border-color:var(--guld)}
 .toppverktyg{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
 .sparstatus{display:inline-flex;align-items:center;gap:.4em;padding:.3em .8em;border-radius:999px;border:2px solid var(--kant);font-size:.85rem;font-weight:700;background:rgba(0,0,0,.3)}
-.sparstatus[data-lage=fil]{border-color:var(--gron)}
 .sparstatus[data-lage=fel]{border-color:var(--rod);background:#4a0810}
 
 /* ---------- Layout ---------- */
@@ -349,7 +348,7 @@ dialog .dform label{display:flex;flex-direction:column;gap:.25rem;font-weight:70
   </button>
   <nav id="nav" aria-label="Huvudmeny"></nav>
   <div class="toppverktyg">
-    <span class="sparstatus" id="sparstatus" role="status" aria-live="polite" data-lage="lokal">…</span>
+    <span class="sparstatus" id="sparstatus" role="status" data-lage="fel" hidden>⚠ Kan inte spara på enheten</span>
     <button class="knapp liten" id="ljudknapp" type="button"></button>
     <button class="knapp liten" id="helskarmknapp" type="button" title="Helskärm (F)">⛶ Helskärm</button>
   </div>
@@ -366,7 +365,6 @@ dialog .dform label{display:flex;flex-direction:column;gap:.25rem;font-weight:70
    Poäng räknas alltid ut från omgångshistorik + justeringar.
    ===================================================================== */
 
-const EXPORTNAMN = 'sista-minuten-spel.json';
 const NYCKEL = 'sista-minuten:spel', NYCKEL_TID = 'sista-minuten:tid', NYCKEL_TRASIG = 'sista-minuten:trasig';
 const SCHEMA = 1;
 const FARGER = ['#e63946', '#2f8fff', '#1fbf66', '#ffb703', '#a66bff', '#ff6fb5', '#00c2c7', '#ff7a1a', '#9bd41c', '#c49a6c', '#7986ff', '#e8e8e8'];
@@ -535,7 +533,7 @@ function bildSynk() {
     else if (b.fil !== b0.fil || b.saknas) { b.fil = b0.fil; delete b.saknas; andrat = true; }
     if (b && !b.namnSatt && STANDARDNAMN.has(b.id)) { if (!b.namn) b.namn = STANDARDNAMN.get(b.id); b.namnSatt = true; andrat = true; }
   }
-  const finns = new Set(BILDER0.map(b => b.id));                                  // bilder i ett importerat spel som inte finns på webben
+  const finns = new Set(BILDER0.map(b => b.id));                                  // sparade bilder som inte längre finns på webben
   for (const b of S.bilder) if (!finns.has(b.id) && !b.saknas) { b.saknas = true; andrat = true; }
   if (nya.length && S.lek.length) laggInSlumpat(nya);
   return andrat;
@@ -686,17 +684,11 @@ function andra(fn) {
 }
 function spara() {
   const ok = lager.skriv(NYCKEL, JSON.stringify(S));
-  if (!ok && !lagring.fel) toast('Spelet kunde inte sparas på enheten. Exportera det från Start så att inget går förlorat.', true);
+  if (!ok && !lagring.fel) toast('Spelet kan inte sparas på enheten. Ladda inte om sidan, då försvinner det senaste. Lagringen är full eller avstängd.', true);
   lagring.fel = !ok;
   visaSparstatus();
 }
-function sparlage() {
-  return lagring.fel ? { lage: 'fel', text: '⚠ Fel: kunde inte spara på enheten' } : { lage: 'fil', text: '✔ Sparat på den här enheten' };
-}
-function visaSparstatus() {
-  const s = sparlage(), e = $('#sparstatus');
-  if (e) { e.textContent = s.text; e.dataset.lage = s.lage; }
-}
+function visaSparstatus() { const e = $('#sparstatus'); if (e) e.hidden = !lagring.fel; }      // syns bara om något är fel
 /* Spelet är öppet i flera flikar: ta över den nyaste versionen i stället för att skriva över den. */
 window.addEventListener('storage', async e => {
   if (e.key !== NYCKEL || !e.newValue || !S) return;
@@ -705,43 +697,6 @@ window.addEventListener('storage', async e => {
   avbrytNedrakning(); stoppaKlocka(); S = ny; ui.redo = null;
   await efterLaddning(); visa();
 });
-function sammanfatta(st) {
-  return [
-    'Revision ' + st.revision,
-    'Sparad ' + datumText(st.updatedAt),
-    st.lag.filter(l => !l.borttagen).length + ' lag, ' + st.medlemmar.filter(m => !m.borttagen).length + ' medlemmar',
-    st.omgangar.length + ' spelade omgångar',
-    st.bilder.filter(b => b.namn).length + ' bilder med namn'
-  ];
-}
-function exportera() {
-  const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' })), download: EXPORTNAMN });
-  document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-}
-function importera() {
-  const gammal = $('#importfil'); if (gammal) gammal.remove();
-  const inp = el('input', { type: 'file', accept: '.json,application/json', id: 'importfil', css: { display: 'none' } });
-  inp.addEventListener('change', async () => {
-    const f = inp.files && inp.files[0]; if (!f) return;
-    let ny;
-    try { ny = normalisera(JSON.parse((await f.text()).replace(/^\uFEFF/, ''))); }
-    catch (e) { await dialog({ titel: 'Kunde inte importera', text: 'Filen är inte ett sparat spel från Sista minuten.\n' + (e.message || ''), knappar: [{ id: 'ok', text: 'OK', klass: 'primar' }] }); return; }
-    const ok = await bekrafta('Importera spelet?', 'Allt som är sparat på den här enheten ersätts med innehållet i filen:\n• ' + sammanfatta(ny).join('\n• '), { ok: 'Importera och ersätt', fara: true });
-    inp.remove();
-    if (!ok) return;
-    stoppaKlocka(); lager.tabort(NYCKEL_TID);
-    const rev = Math.max(S.revision, ny.revision);
-    S = ny; S.revision = rev; bildSynk();
-    andra();
-    ui.redo = null; ui.visadOmgang = null;
-    await efterLaddning(); visa();
-    toast('Spelet importerades.');
-  });
-  document.body.append(inp);
-  inp.click();
-}
-
 /* ---------- Ljud ---------- */
 const ljud = (() => {
   let ctx = null;
@@ -1175,11 +1130,6 @@ function ritaStart() {
     el('p', { class: 'dampad', text: (tot - av) + ' påslagna · ' + av + ' avstängda · ' + sak + ' saknar fil · ' + namn + ' har namn' }),
     sp.status !== 'ingen' ? el('p', { text: 'Kvar att spela i det här spelet: ' + kortKvar() + ' kort' }) : null,
     el('div', { class: 'rad-knappar' }, knapp('Hantera bilder', () => visa('bilder')))));
-  // Sparning
-  nat.append(el('section', { class: 'panel' }, el('h3', { text: 'Sparning' }),
-    el('p', {}, 'Status: ', el('b', { text: sparlage().text })),
-    el('p', { class: 'dampad', text: 'Lag och poäng sparas automatiskt i den här webbläsaren. De syns inte på andra enheter och försvinner om du rensar webbläsarens data. Exportera för en säkerhetskopia eller för att flytta spelet till en annan enhet.' }),
-    el('div', { class: 'rad-knappar' }, knapp('Exportera spelet', exportera, 'liten'), knapp('Importera spelet', importera, 'liten'))));
   // Spelhantering
   nat.append(el('section', { class: 'panel' }, el('h3', { text: 'Nytt spel' }),
     el('p', { class: 'dampad', text: 'Börja om med samma lag, eller töm allt och börja från början.' }),
