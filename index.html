@@ -133,7 +133,6 @@ kbd{display:inline-block;padding:.05em .5em;border-radius:6px;border:1px solid v
 .bildkort .tumme{aspect-ratio:1/1;background:#05060f;border-radius:8px;overflow:hidden;display:grid;place-items:center;position:relative}
 .bildkort img{width:100%;height:100%;object-fit:contain}
 .bildkort.av .tumme img{opacity:.3;filter:grayscale(1)}
-.bildkort.saknas .tumme::after{content:"Filen saknas";position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#3a0810 0 12px,#250509 12px 24px);font-weight:800;color:#ffd0d0}
 .bildkort .bid{font-size:.75rem;color:var(--dampad)}
 .bildkort .falt{width:100%}
 .vaxel{display:flex;align-items:center;gap:.45em;font-size:.9rem;font-weight:700;cursor:pointer}
@@ -358,7 +357,7 @@ dialog .dform label{display:flex;flex-direction:column;gap:.25rem;font-weight:70
    ===================================================================== */
 
 const NYCKEL = 'sista-minuten:spel', NYCKEL_TID = 'sista-minuten:tid', NYCKEL_TRASIG = 'sista-minuten:trasig';
-const SCHEMA = 1;
+const SCHEMA = 2;                   // 1: hela kortlistan sparades, 2: bara egna ändringar (kortval)
 const FARGER = ['#e63946', '#2f8fff', '#1fbf66', '#ffb703', '#a66bff', '#ff6fb5', '#00c2c7', '#ff7a1a', '#9bd41c', '#c49a6c', '#7986ff', '#e8e8e8'];
 const BILDER0 = Array.isArray(window.BILDER) ? window.BILDER.filter(b => b && typeof b.id === 'string' && typeof b.fil === 'string') : [];
 
@@ -416,10 +415,35 @@ function klamp(v, min, max, std) { v = Number(v); if (!isFinite(v)) return std; 
 
 /* ---------- Data ---------- */
 function nyttSpelObj() { return { id: null, status: 'ingen', startadAt: null, omgang: null, avgorandeKo: [], aterlagdVid: null, senasteOmgangId: null }; }
-function nyBild(b0) {
+/* Korten kommer alltid från bilder.js. val är användarens egen ändring av kortet, om det finns någon. */
+function nyBild(b0, val) {
   const r = { id: b0.id, fil: b0.fil, namn: STANDARDNAMN.get(b0.id) || '', aktiv: true };
-  if (r.namn) r.namnSatt = true;
+  if (arObj(val)) { if (val.av) r.aktiv = false; if (typeof val.namn === 'string') sattNamn(r, val.namn); }
   return r;
+}
+function sattNamn(b, namn) {
+  b.namn = namn;
+  if (namn === (STANDARDNAMN.get(b.id) || '')) delete b.egetNamn; else b.egetNamn = true;
+}
+/* Det som sparas: allt utom kortlistan, som ersätts av de kort användaren har stängt av eller döpt om. */
+function forSparning() {
+  const { bilder, ...rest } = S, kortval = {};
+  for (const b of bilder) {
+    if (b.aktiv && !b.egetNamn) continue;
+    const v = kortval[b.id] = {}; if (!b.aktiv) v.av = true; if (b.egetNamn) v.namn = b.namn;
+  }
+  return Object.assign(rest, { kortval });
+}
+/* Spel sparade i det äldre formatet: plocka ut de egna ändringarna ur den fullständiga listan. */
+function kortvalFranLista(lista) {
+  const kortval = {};
+  for (const b of lista) {
+    if (!arObj(b) || typeof b.id !== 'string') continue;
+    const v = {}, namn = str(b.namn); if (b.aktiv === false) v.av = true;
+    if (namn !== (STANDARDNAMN.get(b.id) || '') && (namn || b.namnSatt)) v.namn = namn;
+    if (v.av || 'namn' in v) kortval[b.id] = v;
+  }
+  return kortval;
 }
 function nyState() {
   return {
@@ -429,7 +453,7 @@ function nyState() {
     turordning: { sistaLagId: null, hopp: {} },
     pagaendeSpel: nyttSpelObj(),
     lek: [], omgangar: [], justeringar: [],
-    bilder: BILDER0.map(nyBild)
+    bilder: BILDER0.map(b0 => nyBild(b0))
   };
 }
 function arObj(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
@@ -457,10 +481,10 @@ function normOmgang(o, aktiv) {
 }
 /* Kontrollerar och kompletterar inläst data. Kastar fel om det inte är ett giltigt sparat spel. */
 function normalisera(o) {
-  if (!arObj(o)) throw new Error('Filen innehåller inte ett JSON-objekt.');
+  if (!arObj(o)) throw new Error('Det sparade spelet är inte ett JSON-objekt.');
   if (typeof o.schemaVersion !== 'number') throw new Error('schemaVersion saknas.');
-  if (o.schemaVersion > SCHEMA) throw new Error('Filen kommer från en nyare version av spelet.');
-  if (!Array.isArray(o.bilder) || !Array.isArray(o.lag) || !Array.isArray(o.medlemmar)) throw new Error('Obligatoriska listor saknas.');
+  if (o.schemaVersion > SCHEMA) throw new Error('Spelet är sparat med en nyare version.');
+  if ((!Array.isArray(o.bilder) && !arObj(o.kortval)) || !Array.isArray(o.lag) || !Array.isArray(o.medlemmar)) throw new Error('Obligatoriska listor saknas.');
   const i = arObj(o.installningar) ? o.installningar : {};
   const s = {
     schemaVersion: SCHEMA,
@@ -488,15 +512,8 @@ function normalisera(o) {
       .map(j => ({ id: str(j.id) || uid('j'), lagId: j.lagId, poang: Number(j.poang), kommentar: str(j.kommentar), tid: str(j.tid) || iso() })),
     bilder: []
   };
-  const sedda = new Set();
-  for (const b of o.bilder) {
-    if (!arObj(b) || typeof b.id !== 'string' || sedda.has(b.id)) continue;
-    sedda.add(b.id);
-    const r = { id: b.id, fil: str(b.fil) || (b.id + '.jpg'), namn: str(b.namn), aktiv: b.aktiv !== false };
-    if (b.namnSatt) r.namnSatt = true;
-    if (b.saknas) r.saknas = true;
-    s.bilder.push(r);
-  }
+  const kortval = Array.isArray(o.bilder) ? kortvalFranLista(o.bilder) : o.kortval;
+  s.bilder = BILDER0.map(b0 => nyBild(b0, kortval[b0.id]));
   if (arObj(o.turordning)) {
     s.turordning.sistaLagId = str(o.turordning.sistaLagId, null);
     if (arObj(o.turordning.hopp)) for (const k of Object.keys(o.turordning.hopp)) {
@@ -515,19 +532,18 @@ function normalisera(o) {
   }
   return s;
 }
-/* Lägger till bilder från bilder.js som saknas i datat och fyller i listans namn en gång per bild.
-   Namn som användaren har skrivit eller tagit bort ändras aldrig. Returnerar true om något ändrades. */
+/* Anpassar ett sparat spel till dagens kortlista: nya kort blandas in i leken, borttagna kort lyfts ut.
+   Returnerar true om något ändrades. */
 function bildSynk() {
-  let andrat = false; const nya = [];
-  for (const b0 of BILDER0) {
-    const b = bildMed(b0.id);
-    if (!b) { S.bilder.push(nyBild(b0)); nya.push(b0.id); andrat = true; }
-    else if (b.fil !== b0.fil || b.saknas) { b.fil = b0.fil; delete b.saknas; andrat = true; }
-    if (b && !b.namnSatt && STANDARDNAMN.has(b.id)) { if (!b.namn) b.namn = STANDARDNAMN.get(b.id); b.namnSatt = true; andrat = true; }
+  const o = S.pagaendeSpel.omgang, fore = S.lek.length;
+  if (o && o.aktuelltKort && !bildMed(o.aktuelltKort)) o.aktuelltKort = null;
+  S.lek = S.lek.filter(bildMed);
+  let andrat = S.lek.length !== fore;
+  if (S.lek.length) {                                                             // leken innehåller alltid alla kort som inte är klarade
+    const kl = klaradeSet(), iLek = new Set(S.lek), cur = o ? o.aktuelltKort : null;
+    const nya = S.bilder.map(b => b.id).filter(id => !iLek.has(id) && !kl.has(id) && id !== cur);
+    if (nya.length) { laggInSlumpat(nya); andrat = true; }
   }
-  const finns = new Set(BILDER0.map(b => b.id));                                  // sparade bilder som inte längre finns på webben
-  for (const b of S.bilder) if (!finns.has(b.id) && !b.saknas) { b.saknas = true; andrat = true; }
-  if (nya.length && S.lek.length) laggInSlumpat(nya);
   return andrat;
 }
 function laggInSlumpat(ids) {
@@ -541,7 +557,7 @@ const medlemmarI = lagId => S.medlemmar.filter(m => m.lagId === lagId && !m.bort
 const bildMed = id => S.bilder.find(b => b.id === id) || null;
 const lagNamn = l => l ? ((l.namn || 'Namnlöst lag') + (l.borttagen ? ' (borttaget)' : '')) : 'Okänt lag';
 const bildUrl = b => 'bilder/' + encodeURIComponent(b.fil);
-const spelbar = id => { const b = bildMed(id); return !!b && b.aktiv && !b.saknas; };
+const spelbar = id => { const b = bildMed(id); return !!b && b.aktiv; };
 
 /* ---------- Poäng (alltid uträknade) ---------- */
 function omgPoang(o) {
@@ -590,7 +606,7 @@ function forslag() {
 function startHinder() {
   const lag = lagAktiva();
   if (lag.length < 2) return 'Det behövs minst 2 lag.';
-  if (!S.bilder.some(b => b.aktiv && !b.saknas)) return 'Det finns inga aktiva bilder i leken.';
+  if (!S.bilder.some(b => b.aktiv)) return 'Det finns inga aktiva bilder i leken.';
   return null;
 }
 
@@ -648,7 +664,7 @@ function andra(fn) {
   spara();
 }
 function spara() {
-  const ok = lager.skriv(NYCKEL, JSON.stringify(S));
+  const ok = lager.skriv(NYCKEL, JSON.stringify(forSparning()));
   if (!ok && !lagring.fel) toast('Spelet kan inte sparas på enheten. Ladda inte om sidan, då försvinner det senaste. Lagringen är full eller avstängd.', true);
   lagring.fel = !ok;
   visaSparstatus();
@@ -1028,9 +1044,9 @@ function helskarm() {
   else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
 }
 function kortKvar() {
-  if (S.pagaendeSpel.status === 'ingen') return S.bilder.filter(b => b.aktiv && !b.saknas).length;
+  if (S.pagaendeSpel.status === 'ingen') return S.bilder.filter(b => b.aktiv).length;
   const kl = klaradeSet();
-  return S.bilder.filter(b => b.aktiv && !b.saknas && !kl.has(b.id)).length;
+  return S.bilder.filter(b => b.aktiv && !kl.has(b.id)).length;
 }
 
 /* ---------- 1. Start ---------- */
@@ -1089,10 +1105,10 @@ function ritaStart() {
     nummerfalt('Poängavdrag för pass', 'passAvdrag', 0, 100, 0.5, false),
     el('p', { class: 'dampad liten-text', text: 'Ändringar gäller från nästa omgång.' })));
   // Kortlek
-  const tot = S.bilder.length, av = S.bilder.filter(b => !b.aktiv).length, sak = S.bilder.filter(b => b.saknas).length, namn = S.bilder.filter(b => b.namn).length;
+  const tot = S.bilder.length, av = S.bilder.filter(b => !b.aktiv).length, namn = S.bilder.filter(b => b.namn).length;
   nat.append(el('section', { class: 'panel' }, el('h3', { text: 'Kortlek' }),
     el('p', {}, el('b', { text: tot + ' kort' }), ' i leken'),
-    el('p', { class: 'dampad', text: (tot - av) + ' påslagna · ' + av + ' avstängda · ' + sak + ' saknar fil · ' + namn + ' har namn' }),
+    el('p', { class: 'dampad', text: (tot - av) + ' påslagna · ' + av + ' avstängda · ' + namn + ' har namn' }),
     sp.status !== 'ingen' ? el('p', { text: 'Kvar att spela i det här spelet: ' + kortKvar() + ' kort' }) : null,
     el('div', { class: 'rad-knappar' }, knapp('Hantera bilder', () => visa('bilder')))));
   // Spelhantering
@@ -1242,14 +1258,13 @@ function ritaLag() {
 /* ---------- 3. Bilder ---------- */
 function visaBildantal() {
   const e = $('#bildantal'); if (!e) return;
-  const av = S.bilder.filter(b => !b.aktiv).length, sak = S.bilder.filter(b => b.saknas).length;
-  e.textContent = S.bilder.length + ' bilder · ' + (S.bilder.length - av) + ' påslagna · ' + av + ' avstängda · ' + sak + ' saknar fil';
+  const av = S.bilder.filter(b => !b.aktiv).length;
+  e.textContent = S.bilder.length + ' bilder · ' + (S.bilder.length - av) + ' påslagna · ' + av + ' avstängda';
 }
 function bildTraff(b) {
   const f = ui.bildFilter;
   if (f === 'pa' && !b.aktiv) return false;
   if (f === 'av' && b.aktiv) return false;
-  if (f === 'saknas' && !b.saknas) return false;
   if (f === 'utannamn' && b.namn) return false;
   if (f === 'mednamn' && !b.namn) return false;
   const q = ui.bildSok.trim().toLowerCase();
@@ -1257,13 +1272,13 @@ function bildTraff(b) {
   return true;
 }
 function bildkort(b) {
-  const kort = el('div', { class: 'bildkort' + (b.aktiv ? '' : ' av') + (b.saknas ? ' saknas' : '') });
+  const kort = el('div', { class: 'bildkort' + (b.aktiv ? '' : ' av') });
   const img = el('img', { loading: 'lazy', decoding: 'async', alt: 'Artistbild ' + b.id });
   let forsok = 0;
   img.addEventListener('error', () => { if (++forsok <= 3) setTimeout(() => { if (img.isConnected) img.src = bildUrl(b); }, 1500 * forsok); });
-  if (!b.saknas) img.src = bildUrl(b);
+  img.src = bildUrl(b);
   const namn = el('input', { class: 'falt', type: 'text', value: b.namn, maxlength: 80, placeholder: 'Namn (valfritt)', 'aria-label': 'Artistens namn för ' + b.id });
-  namn.addEventListener('change', () => { const v = namn.value.trim(); if (v !== b.namn) andra(() => { b.namn = v; }); });
+  namn.addEventListener('change', () => { const v = namn.value.trim(); if (v !== b.namn) andra(() => sattNamn(b, v)); });
   const kryss = el('input', { type: 'checkbox', checked: b.aktiv });
   const kt = el('span', { text: b.aktiv ? 'Med i leken' : 'Avstängd' });
   kryss.addEventListener('change', () => {
@@ -1282,7 +1297,7 @@ function ritaBilder() {
   const root = el('div'), nat = el('div', { class: 'bildnat' });
   root.append(el('div', { class: 'vyrubrik' }, el('h2', { text: 'Bilder' }), el('div', { id: 'bildantal', class: 'dampad' })));
   const filter = el('select', { class: 'falt', 'aria-label': 'Filtrera bilder' },
-    [['alla', 'Alla bilder'], ['pa', 'Påslagna'], ['av', 'Avstängda'], ['saknas', 'Filen saknas'], ['utannamn', 'Utan namn'], ['mednamn', 'Med namn']]
+    [['alla', 'Alla bilder'], ['pa', 'Påslagna'], ['av', 'Avstängda'], ['utannamn', 'Utan namn'], ['mednamn', 'Med namn']]
       .map(([v, t]) => el('option', { value: v, text: t, selected: ui.bildFilter === v })));
   filter.addEventListener('change', () => { ui.bildFilter = filter.value; fyllBildnat(nat); });
   const sok = el('input', { class: 'falt', type: 'search', placeholder: 'Sök namn eller id', value: ui.bildSok, 'aria-label': 'Sök bland bilderna' });
@@ -1491,7 +1506,7 @@ function spelnotis(text) {
 /* ---------- 6. Omgångens resultat ---------- */
 function tumme(b) {
   const t = el('div', { class: 'tumme' });
-  if (b && !b.saknas) t.append(el('img', { src: bildUrl(b), alt: b.namn ? b.namn : 'Artistbild', loading: 'lazy' }));
+  if (b) t.append(el('img', { src: bildUrl(b), alt: b.namn ? b.namn : 'Artistbild', loading: 'lazy' }));
   return t;
 }
 function ritaResultat() {
@@ -1692,12 +1707,12 @@ async function init() {
     return;
   }
   const text = lager.las(NYCKEL);
-  let trasig = false;
-  if (text) { try { S = normalisera(JSON.parse(text)); } catch (e) { trasig = true; lager.skriv(NYCKEL_TRASIG, text); } }
+  let trasig = false, aldre = false;
+  if (text) { try { const o = JSON.parse(text); S = normalisera(o); aldre = o.schemaVersion !== SCHEMA; } catch (e) { trasig = true; lager.skriv(NYCKEL_TRASIG, text); } }
   const hade = !!S;
   if (!S) S = nyState();
   const andrat = bildSynk();
-  if (andrat && hade) andra();
+  if ((andrat || aldre) && hade) andra();               // även konvertering av äldre sparade spel
   await efterLaddning();
   visa();
   if (trasig) toast('Det sparade spelet gick inte att läsa. En kopia har lagts undan och ett nytt spel har startats.', true);
