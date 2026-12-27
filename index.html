@@ -149,7 +149,6 @@ kbd{display:inline-block;padding:.05em .5em;border-radius:6px;border:1px solid v
 .redo{text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.4vh;min-height:calc(100vh - 9rem);justify-content:center}
 .redo .etikett{font-size:clamp(1rem,1.6vw,1.8rem);text-transform:uppercase;letter-spacing:.2em;color:var(--guld);font-weight:800}
 .redo .lagskylt{font-size:clamp(2.4rem,7vw,7.5rem)}
-.redo .sangare{font-size:clamp(1.8rem,4.6vw,5rem);font-weight:900;font-family:var(--rubrik)}
 .redo .vandbort{font-size:clamp(1.1rem,2.1vw,2.3rem);font-weight:900;text-transform:uppercase;background:#fff;color:#14002e;border-radius:.5em;padding:.3em 1em;border:.18em dashed var(--rosa)}
 .redo .startknapp{font-size:clamp(1.6rem,3.4vw,3.6rem);padding:.45em 1.6em;margin-top:.5vh}
 .redo .val{display:flex;gap:.8rem 1.2rem;flex-wrap:wrap;justify-content:center;align-items:end;margin-top:1.5vh;padding:.8rem 1rem}
@@ -170,8 +169,7 @@ body[data-vy=spel] #vy{padding:0;max-width:none}
 .kortbild{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
 .sp-lag{font-size:clamp(1.2rem,2.3vw,3rem);align-self:stretch;justify-content:center;white-space:normal;text-align:center}
 .sp-lag span{white-space:normal;overflow-wrap:anywhere}
-.sp-sangare{text-align:center;font-size:clamp(.95rem,1.4vw,1.7rem);font-weight:700;color:var(--dampad);overflow-wrap:anywhere}
-.sp-sangare b{color:#fff;display:block;font-size:1.25em}
+.sp-typ{text-align:center;font-size:clamp(.95rem,1.4vw,1.7rem);font-weight:700;color:var(--dampad);overflow-wrap:anywhere}
 .sp-facit{display:flex;flex-direction:column;align-items:center;gap:.6vh;text-align:center;border:3px solid var(--gron);border-radius:var(--radie);background:rgba(0,0,0,.45);padding:1vh .5vw;min-width:0}
 .sp-facit.pass{border-color:#8a90b8;border-style:dashed}
 .sp-facit img{height:11vh;max-width:100%;object-fit:contain;border-radius:6px}
@@ -209,7 +207,7 @@ body[data-vy=spel] #vy{padding:0;max-width:none}
   .spel{grid-template-columns:minmax(9rem,22vw) minmax(0,1fr) minmax(9rem,24vw)}
   .sp-sida{gap:1vh;padding:1.2vh 1vw}
   .sp-facit{flex-direction:row;padding:.5vh .5vw;gap:.4em}.sp-facit img{display:none}.sp-facit .etik{font-size:.7rem}.sp-facit .fnamn{font-size:1rem}
-  .sp-sangare{font-size:.8rem}.sp-lag{font-size:1.05rem}
+  .sp-typ{font-size:.8rem}.sp-lag{font-size:1.05rem}
   .sp-poang{padding:.5vh}.sp-poang .tal{font-size:15vh}.sp-poang .enhet{display:none}.sp-poang .detalj{font-size:.75rem}
   .timer .tal{font-size:20vh}.timer .enhet{font-size:.65rem;letter-spacing:.05em}
   .sp-sma .knapp{padding:.45em .2em;font-size:.72rem}
@@ -217,7 +215,7 @@ body[data-vy=spel] #vy{padding:0;max-width:none}
   .paus h2{font-size:16vh}.paus{gap:1.5vh}
   .redo{min-height:0;gap:.8vh;justify-content:flex-start}
   body[data-vy=redo] #vy{padding-top:.4rem}
-  .redo .etikett{font-size:.75rem;letter-spacing:.1em}.redo .lagskylt{font-size:1.7rem}.redo .sangare{font-size:1.5rem}.redo .vandbort{font-size:.95rem}
+  .redo .etikett{font-size:.75rem;letter-spacing:.1em}.redo .lagskylt{font-size:1.7rem}.redo .vandbort{font-size:.95rem}
   .redo .startknapp{font-size:1.5rem;padding:.35em 1.4em}
   #nav{flex-wrap:nowrap}.logga span{display:none}
 }
@@ -228,8 +226,7 @@ body[data-vy=spel] #vy{padding:0;max-width:none}
   .sp-v{border-right:none;border-bottom:.8vh solid var(--f)}
   .sp-h{border-left:none;border-top:.8vh solid var(--f)}
   .sp-lag{align-self:center;font-size:1.2rem}
-  .sp-sangare{display:flex;gap:.4em;align-items:baseline;flex-wrap:wrap;text-align:left}
-  .sp-sangare b{display:inline}
+  .sp-typ{display:flex;gap:.4em;align-items:baseline;flex-wrap:wrap;text-align:left}
   .sp-poang{margin:0 0 0 auto;padding:.3vh 2vw;display:flex;gap:.5em;align-items:baseline}
   .sp-poang .tal{font-size:2.2rem}.sp-poang .detalj{display:none}
   .sp-facit{flex-direction:row;padding:.3vh 2vw;gap:.5em}.sp-facit img{height:2.4rem}.sp-facit .fnamn{font-size:1.2rem}
@@ -239,7 +236,7 @@ body[data-vy=spel] #vy{padding:0;max-width:none}
   .timer .tal{font-size:3rem}.timer .stapel{display:none}
   .sp-svar{flex-direction:row;flex:1}
   .svarknapp{font-size:1.6rem;padding:.5em;border-width:3px;min-height:5.5rem}
-  .sp-lag{font-size:1.05rem;max-width:62vw}.sp-sangare{flex:1;overflow-wrap:normal;gap:0 .4em}.sp-poang{order:1}.sp-facit{order:2;flex:1 0 100%;justify-content:center}.sp-sma{order:3}
+  .sp-lag{font-size:1.05rem;max-width:62vw}.sp-typ{flex:1;overflow-wrap:normal;gap:0 .4em}.sp-poang{order:1}.sp-facit{order:2;flex:1 0 100%;justify-content:center}.sp-sma{order:3}
 }
 .sp-scen.laddar::before{content:"Laddar bilden…";position:absolute;font-size:clamp(1rem,2vw,2rem);font-weight:800;color:var(--dampad)}
 .natvarning{color:#ffd0d0;max-width:34em}
@@ -276,11 +273,6 @@ body[data-vy=spel] #vy{padding:0;max-width:none}
 .tl-stapel i{display:block;height:100%;background:var(--f);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.35) 0 .25em,transparent .25em .5em)}
 .tl-poang{font-family:var(--rubrik);font-weight:900;font-size:1.35em;min-width:2.4em;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.15}
 .tl-poang small{font-size:.42em;font-family:var(--typ);color:var(--dampad);margin-left:.3em}
-table.stat{width:100%;border-collapse:collapse}
-table.stat th,table.stat td{padding:.4em .6em;text-align:left;border-bottom:1px solid var(--kant)}
-table.stat th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--guld)}
-table.stat td.n,table.stat th.n{text-align:right;font-variant-numeric:tabular-nums}
-.tabellyta{overflow-x:auto}
 .historik{display:flex;flex-direction:column;gap:.35rem}
 .hist-rad{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.35rem .6rem;border-radius:8px;background:rgba(0,0,0,.25);border-left:.4rem solid var(--f)}
 .hist-rad .vad{flex:1;min-width:12em}
@@ -449,7 +441,7 @@ function normHandelser(a) {
 function normOmgang(o, aktiv) {
   if (!arObj(o) || typeof o.lagId !== 'string') return null;
   const r = {
-    id: str(o.id) || uid('o'), lagId: o.lagId, sangareId: str(o.sangareId, null),
+    id: str(o.id) || uid('o'), lagId: o.lagId,
     typ: ['vanlig', 'extra', 'avgorande'].includes(o.typ) ? o.typ : 'vanlig',
     startadAt: str(o.startadAt) || iso(), slutadAt: str(o.slutadAt, null),
     tidTotal: klamp(o.tidTotal, 1, 3600, 60), kvarMs: klamp(o.kvarMs, 0, 3600000, 0),
@@ -548,7 +540,6 @@ const medlemMed = id => S.medlemmar.find(m => m.id === id) || null;
 const medlemmarI = lagId => S.medlemmar.filter(m => m.lagId === lagId && !m.borttagen);
 const bildMed = id => S.bilder.find(b => b.id === id) || null;
 const lagNamn = l => l ? ((l.namn || 'Namnlöst lag') + (l.borttagen ? ' (borttaget)' : '')) : 'Okänt lag';
-const medNamn = m => m ? ((m.namn || 'Namnlös') + (m.borttagen ? ' (borttagen)' : '')) : 'Okänd';
 const bildUrl = b => 'bilder/' + encodeURIComponent(b.fil);
 const spelbar = id => { const b = bildMed(id); return !!b && b.aktiv && !b.saknas; };
 
@@ -576,41 +567,16 @@ function stallning() {
   for (const r of rader) r.delad = rader.filter(x => x.plats === r.plats).length > 1;
   return rader;
 }
-function sangarstatistik() {
-  const per = new Map();
-  for (const o of S.omgangar) {
-    if (!o.sangareId) continue;
-    let r = per.get(o.sangareId);
-    if (!r) { r = { medlem: medlemMed(o.sangareId), omg: 0, ratt: 0, pass: 0, poang: 0, bast: -Infinity }; per.set(o.sangareId, r); }
-    const p = omgPoang(o);
-    r.omg++; r.ratt += p.ratt; r.pass += p.pass; r.poang += p.poang; r.bast = Math.max(r.bast, p.ratt);
-  }
-  return [...per.values()].sort((a, b) => (b.ratt - a.ratt) || (b.poang - a.poang));
-}
 function harHistorikLag(lagId) { return S.omgangar.some(o => o.lagId === lagId) || S.justeringar.some(j => j.lagId === lagId); }
-function harHistorikMedlem(id) { return S.omgangar.some(o => o.sangareId === id); }
 
 /* ---------- Turordning ---------- */
 function turer(lagId) {
   return S.omgangar.filter(o => o.lagId === lagId && o.typ === 'vanlig').length + (S.turordning.hopp[lagId] || 0);
 }
-/* Alla i laget ska sjunga innan någon sjunger igen: spela upp historiken och se vilka som återstår i varvet. */
-function nastaSangare(lagId) {
-  const med = medlemmarI(lagId); if (!med.length) return null;
-  const sjungit = new Set();
-  const varvKlart = () => med.every(m => sjungit.has(m.id));
-  for (const o of S.omgangar) {
-    if (o.lagId !== lagId) continue;
-    sjungit.add(o.sangareId);
-    if (varvKlart()) sjungit.clear();
-  }
-  if (varvKlart()) sjungit.clear();
-  return (med.find(m => !sjungit.has(m.id)) || med[0]).id;
-}
 function forslag() {
   const lag = lagAktiva(); if (!lag.length) return null;
   const ko = S.pagaendeSpel.avgorandeKo.filter(id => lag.some(l => l.id === id));
-  if (ko.length) return { lagId: ko[0], typ: 'avgorande', sangareId: nastaSangare(ko[0]), allaKlara: false };
+  if (ko.length) return { lagId: ko[0], typ: 'avgorande', allaKlara: false };
   const t = lag.map(l => turer(l.id)), min = Math.min(...t);
   const start = lag.findIndex(l => l.id === S.turordning.sistaLagId);
   let val = lag[0];
@@ -619,12 +585,11 @@ function forslag() {
     if (t[i] === min) { val = lag[i]; break; }
   }
   const allaKlara = min >= S.installningar.omgangarPerLag;
-  return { lagId: val.id, typ: allaKlara ? 'extra' : 'vanlig', sangareId: nastaSangare(val.id), allaKlara };
+  return { lagId: val.id, typ: allaKlara ? 'extra' : 'vanlig', allaKlara };
 }
 function startHinder() {
   const lag = lagAktiva();
   if (lag.length < 2) return 'Det behövs minst 2 lag.';
-  for (const l of lag) if (!medlemmarI(l.id).length) return 'Laget "' + lagNamn(l) + '" behöver minst en medlem.';
   if (!S.bilder.some(b => b.aktiv && !b.saknas)) return 'Det finns inga aktiva bilder i leken.';
   return null;
 }
@@ -758,7 +723,7 @@ function sparaTimer(kvar) {
 }
 
 /* ---------- Omgång ---------- */
-function startaOmgang(lagId, sangareId, typ) {
+function startaOmgang(lagId, typ) {
   const sp = S.pagaendeSpel;
   andra(() => {
     if (sp.status === 'ingen' || !sp.id) { sp.id = uid('s'); sp.startadAt = iso(); if (!S.lek.length) nyLek(); }
@@ -766,7 +731,7 @@ function startaOmgang(lagId, sangareId, typ) {
     stadaLek();
     const tid = S.installningar.tidPerOmgang;
     sp.omgang = {
-      id: uid('o'), lagId, sangareId, typ, startadAt: iso(), slutadAt: null,
+      id: uid('o'), lagId, typ, startadAt: iso(), slutadAt: null,
       tidTotal: tid, kvarMs: tid * 1000, passAvdrag: S.installningar.passAvdrag,
       handelser: [], visade: [], aktuelltKort: null, slutkort: null, orsak: null
     };
@@ -836,7 +801,7 @@ function avslutaOmgang(orsak) {
     let slutkort = null;
     if (o.aktuelltKort) { slutkort = o.aktuelltKort; S.lek.push(slutkort); }   // räknas varken som rätt eller pass, läggs sist
     klar = {
-      id: o.id, lagId: o.lagId, sangareId: o.sangareId, typ: o.typ, startadAt: o.startadAt, slutadAt: iso(),
+      id: o.id, lagId: o.lagId, typ: o.typ, startadAt: o.startadAt, slutadAt: iso(),
       tidTotal: o.tidTotal, kvarMs: kvar, passAvdrag: o.passAvdrag, handelser: o.handelser, slutkort, orsak
     };
     S.omgangar.push(klar);
@@ -1177,7 +1142,7 @@ async function taBortLag(id) {
     if (!ok) return;
   }
   andra(() => {
-    for (const m of med) { if (harHistorikMedlem(m.id)) m.borttagen = true; else S.medlemmar = S.medlemmar.filter(x => x.id !== m.id); }
+    S.medlemmar = S.medlemmar.filter(x => x.lagId !== id);
     if (hist) l.borttagen = true; else S.lag = S.lag.filter(x => x.id !== id);
     S.pagaendeSpel.avgorandeKo = S.pagaendeSpel.avgorandeKo.filter(x => x !== id);
   });
@@ -1188,28 +1153,14 @@ function laggTillMedlem(lagId, namn) {
   andra(() => { S.medlemmar.push({ id: uid('m'), namn, lagId }); });
   ui.fokus = 'ny:' + lagId; visa();
 }
-async function taBortMedlem(id) {
-  const m = medlemMed(id); if (!m) return;
-  const hist = harHistorikMedlem(id);
-  if (hist) {
-    const ok = await bekrafta('Ta bort medlemmen?', '"' + medNamn(m) + '" har sjungit i spelade omgångar. Lagets poäng och historiken finns kvar, men medlemmen tas bort ur laget.', { ok: 'Ta bort', fara: true });
-    if (!ok) return;
-  }
-  andra(() => { if (hist) m.borttagen = true; else S.medlemmar = S.medlemmar.filter(x => x.id !== id); });
-  ui.redo = null; visa();
+function taBortMedlem(id) {
+  andra(() => { S.medlemmar = S.medlemmar.filter(x => x.id !== id); });
+  visa();
 }
 function flyttaMedlem(id, lagId) {
   const m = medlemMed(id); if (!m || !lagMed(lagId)) return;
   andra(() => { m.lagId = lagId; S.medlemmar = S.medlemmar.filter(x => x !== m); S.medlemmar.push(m); });
   ui.redo = null; visa();
-}
-function ordnaMedlem(id, d) {
-  const m = medlemMed(id); if (!m) return;
-  const med = medlemmarI(m.lagId), i = med.indexOf(m), j = i + d;
-  if (j < 0 || j >= med.length) return;
-  const a = S.medlemmar.indexOf(med[i]), b = S.medlemmar.indexOf(med[j]);
-  andra(() => { const t = S.medlemmar[a]; S.medlemmar[a] = S.medlemmar[b]; S.medlemmar[b] = t; });
-  ui.fokus = null; visa();
 }
 async function slumpaDialog(forval) {
   const befintliga = lagAktiva().flatMap(l => medlemmarI(l.id).map(m => m.namn)).filter(Boolean);
@@ -1257,8 +1208,8 @@ function lagkort(l, i, lag, rad) {
     knapp('▶', () => flyttaLag(l.id, 1), 'liten ikon', { title: 'Flytta laget senare i turordningen', 'aria-label': 'Flytta laget senare', disabled: i === lag.length - 1 }),
     knapp('🗑', () => taBortLag(l.id), 'liten ikon', { title: 'Ta bort laget', 'aria-label': 'Ta bort laget' })));
   if (rad && (rad.omg || rad.just)) kort.append(el('p', { class: 'dampad liten-text', text: 'Poäng: ' + tal(rad.poang) + ' · ' + rad.omg + ' spelade omgångar' }));
-  const med = medlemmarI(l.id), nasta = med.length ? nastaSangare(l.id) : null;
-  med.forEach((m, mi) => {
+  const med = medlemmarI(l.id);
+  med.forEach(m => {
     const inp = el('input', { class: 'falt', type: 'text', value: m.namn, maxlength: 40, 'aria-label': 'Medlemmens namn', placeholder: 'Namn', 'data-k': 'mn:' + m.id });
     inp.addEventListener('change', () => { andra(() => { m.namn = inp.value.trim(); }); });
     const flytt = el('select', { class: 'falt', 'aria-label': 'Flytta medlemmen till ett annat lag' },
@@ -1266,12 +1217,9 @@ function lagkort(l, i, lag, rad) {
       lag.filter(x => x.id !== l.id).map(x => el('option', { value: x.id, text: lagNamn(x) })));
     flytt.addEventListener('change', () => { if (flytt.value) flyttaMedlem(m.id, flytt.value); });
     kort.append(el('div', { class: 'medrad' },
-      knapp('▲', () => ordnaMedlem(m.id, -1), 'liten ikon', { 'aria-label': 'Flytta upp', title: 'Flytta upp i sångordningen', disabled: mi === 0 }),
-      knapp('▼', () => ordnaMedlem(m.id, 1), 'liten ikon', { 'aria-label': 'Flytta ned', title: 'Flytta ned i sångordningen', disabled: mi === med.length - 1 }),
-      inp, m.id === nasta ? el('span', { title: 'Sjunger härnäst i laget', text: '🎤' }) : null, lag.length > 1 ? flytt : null,
+      inp, lag.length > 1 ? flytt : null,
       knapp('✕', () => taBortMedlem(m.id), 'liten ikon', { 'aria-label': 'Ta bort medlemmen', title: 'Ta bort medlemmen' })));
   });
-  if (!med.length) kort.append(el('p', { class: 'dampad liten-text', text: '⚠ Laget behöver minst en medlem som kan sjunga.' }));
   const ny = el('input', { class: 'falt', type: 'text', maxlength: 40, placeholder: 'Ny medlem', 'aria-label': 'Namn på ny medlem', 'data-k': 'ny:' + l.id });
   ny.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); laggTillMedlem(l.id, ny.value); } });
   kort.append(el('div', { class: 'lagfot' }, ny, knapp('Lägg till', () => laggTillMedlem(l.id, ny.value), 'liten')));
@@ -1282,7 +1230,7 @@ function ritaLag() {
   root.append(el('div', { class: 'vyrubrik' }, el('h2', { text: 'Lag' }),
     el('div', { class: 'rad-knappar' }, knapp('＋ Lägg till lag', laggTillLag, 'primar'), knapp('🎲 Slumpa lag', () => slumpaDialog()))));
   const h = startHinder();
-  root.append(el('p', { class: 'dampad', text: (h && lag.length ? '⚠ ' + h + ' ' : '') + 'Lagens ordning är turordningen. Medlemmarna sjunger i tur och ordning uppifrån – 🎤 visar vem som står på tur. Allt går att ändra mellan omgångarna.' }));
+  root.append(el('p', { class: 'dampad', text: (h && lag.length ? '⚠ ' + h + ' ' : '') + 'Lagens ordning är turordningen. Vem i laget som sjunger bestämmer ni själva. Allt går att ändra mellan omgångarna.' }));
   if (!lag.length) root.append(el('div', { class: 'panel' }, el('p', { text: 'Det finns inga lag än. Lägg till lag ett i taget, eller klistra in en namnlista med "Slumpa lag".' })));
   const per = new Map(stallning().map(r => [r.lag.id, r]));
   const nat = el('div', { class: 'rutnat' });
@@ -1354,8 +1302,7 @@ function redoVal() {
   const f = forslag(); if (!f) return null;
   let r = ui.redo;
   if (r) { const l = lagMed(r.lagId); if (!l || l.borttagen) r = null; }
-  if (!r) r = ui.redo = { lagId: f.lagId, sangareId: f.sangareId, typ: f.typ };
-  if (!medlemmarI(r.lagId).some(m => m.id === r.sangareId)) r.sangareId = nastaSangare(r.lagId);
+  if (!r) r = ui.redo = { lagId: f.lagId, typ: f.typ };
   return { r, f };
 }
 function hoppaOver() {
@@ -1382,23 +1329,22 @@ function startaNedrakning() {
   if (ui.nedrakning || ui.vy !== 'redo' || dialogOppen()) return;
   const h = startHinder(); if (h) { toast(h, true); return; }
   const v = redoVal(); if (!v) return;
-  const r = v.r, l = lagMed(r.lagId), s = medlemMed(r.sangareId);
-  if (!s) { toast('Laget behöver minst en medlem.', true); return; }
+  const r = v.r, l = lagMed(r.lagId);
   if (kortKvar() === 0) { toast('Inga spelbara kort kvar i leken.', true); return; }
   ljud.vack();
   if (!S.lek.length) nyLek(); else stadaLek();
   forladda();                                            // förladda de första korten under nedräkningen
   const siffra = el('div', { class: 'siffra', text: '3' });
   const lager = el('div', { class: 'nedrakning', role: 'alert' },
-    el('div', { class: 'info', text: 'Bara sångaren får se skärmen!' }), siffra,
-    el('div', { class: 'info' }, lagskylt(l), ' ', el('span', { text: '🎤 ' + medNamn(s) })),
+    el('div', { class: 'info', text: 'Bara den som sjunger får se skärmen!' }), siffra,
+    el('div', { class: 'info' }, lagskylt(l)),
     knapp('Avbryt' + tips('(Esc)'), avbrytNedrakning));
   document.body.append(lager);
   ui.nedrakning = { lager, t: null };
   let n = 3;
   const steg = () => {
     if (!ui.nedrakning) return;
-    if (n === 0) { avbrytNedrakning(); ljud.start(); startaOmgang(r.lagId, r.sangareId, r.typ); return; }
+    if (n === 0) { avbrytNedrakning(); ljud.start(); startaOmgang(r.lagId, r.typ); return; }
     siffra.textContent = n; ljud.rakna(); n--;
     ui.nedrakning.t = setTimeout(steg, 800);
   };
@@ -1415,7 +1361,7 @@ function ritaRedo() {
     return root;
   }
   const v = redoVal(), r = v.r, f = v.f, sp = S.pagaendeSpel;
-  const l = lagMed(r.lagId), med = medlemmarI(l.id), s = medlemMed(r.sangareId);
+  const l = lagMed(r.lagId);
   const kvar = kortKvar(), lag = lagAktiva();
   if (S.lek.length) forladda();                          // laddas i bakgrunden, visas aldrig här
   if (sp.status === 'slut') root.append(el('div', { class: 'banner' }, el('span', { text: 'Spelet är avslutat. Du kan visa slutresultatet eller spela en extraomgång.' }), knapp('🏆 Slutresultat', () => visa('slut'), 'primar')));
@@ -1426,18 +1372,15 @@ function ritaRedo() {
   const sida = el('div', { class: 'redo' },
     el('div', { class: 'etikett', text: 'Nästa lag · ' + etikett }),
     lagskylt(l),
-    el('div', { class: 'sangare', text: '🎤 ' + medNamn(s) + ' sjunger' }),
-    el('div', { class: 'vandbort', text: 'Bara sångaren får se skärmen!' }),
+    el('div', { class: 'vandbort', text: 'Bara den som sjunger får se skärmen!' }),
     knapp('▶ Starta', startaNedrakning, 'primar startknapp', { disabled: kvar === 0, id: 'startknapp' }),
     el('div', { class: 'dampad', text: (pek ? '' : 'Mellanslag, Enter eller PageDown startar · ') + S.installningar.tidPerOmgang + ' sekunder · ' + kvar + ' kort kvar i leken' }));
   const vLag = el('select', { class: 'falt' }, lag.map(x => el('option', { value: x.id, text: lagNamn(x), selected: x.id === l.id })));
-  vLag.addEventListener('change', () => { ui.redo = { lagId: vLag.value, sangareId: nastaSangare(vLag.value), typ: r.typ }; visa(); });
-  const vSang = el('select', { class: 'falt' }, med.map(m => el('option', { value: m.id, text: medNamn(m), selected: m.id === r.sangareId })));
-  vSang.addEventListener('change', () => { r.sangareId = vSang.value; visa(); });
+  vLag.addEventListener('change', () => { ui.redo = { lagId: vLag.value, typ: r.typ }; visa(); });
   const vTyp = el('select', { class: 'falt' }, Object.keys(TYPTEXT).map(t => el('option', { value: t, text: TYPTEXT[t], selected: t === r.typ })));
   vTyp.addEventListener('change', () => { r.typ = vTyp.value; visa(); });
   sida.append(el('div', { class: 'panel val' },
-    el('label', {}, 'Lag', vLag), el('label', {}, 'Sångare', vSang), el('label', {}, 'Typ av omgång', vTyp),
+    el('label', {}, 'Lag', vLag), el('label', {}, 'Typ av omgång', vTyp),
     knapp('Hoppa över laget', hoppaOver, 'liten', { title: 'Laget står över den här turen' }),
     knapp('Föreslå igen', () => { ui.redo = null; visa(); }, 'liten', { title: 'Återgå till appens förslag' })));
   root.append(sida);
@@ -1462,7 +1405,7 @@ function pausruta(o) {
       }, 'fara')));
 }
 function ritaSpel() {
-  const o = S.pagaendeSpel.omgang, l = lagMed(o.lagId), s = medlemMed(o.sangareId);
+  const o = S.pagaendeSpel.omgang, l = lagMed(o.lagId);
   const ejFokus = { tabindex: -1 };
   const fk = (fn) => e => { e.currentTarget.blur(); fn(); };
   const tTal = el('div', { class: 'tal', text: '' }), tEnhet = el('div', { class: 'enhet', text: 'sekunder kvar' }), tStapel = el('i');
@@ -1476,7 +1419,7 @@ function ritaSpel() {
   const root = el('div', { class: 'spel', css: fargCss(l) },
     el('aside', { class: 'sp-sida sp-v' },
       lagskylt(l, 'sp-lag'),
-      el('div', { class: 'sp-sangare' }, 'Sjunger', el('b', { text: medNamn(s) }), o.typ !== 'vanlig' ? el('span', { text: TYPTEXT[o.typ] }) : null),
+      o.typ !== 'vanlig' ? el('div', { class: 'sp-typ', text: TYPTEXT[o.typ] }) : null,
       facit,
       el('div', { class: 'sp-poang' }, pTal, el('div', { class: 'enhet', text: 'poäng' }), pDetalj),
       el('div', { class: 'sp-sma' }, pausK, angraK,
@@ -1556,12 +1499,11 @@ function ritaResultat() {
   const o = hittaOmgang(ui.visadOmgang) || hittaOmgang(S.pagaendeSpel.senasteOmgangId) || S.omgangar[S.omgangar.length - 1];
   if (!o) { root.append(el('div', { class: 'panel' }, el('p', { text: 'Det finns ingen spelad omgång att visa.' }), knapp('Till Spela', () => gaTill('redo'), 'primar'))); return root; }
   ui.visadOmgang = o.id;
-  const l = lagMed(o.lagId), s = medlemMed(o.sangareId), p = omgPoang(o);
+  const l = lagMed(o.lagId), p = omgPoang(o);
   const orsak = { tid: '⏰ Tiden är ute!', kort: '🃏 Korten tog slut – omgången avslutades.', avbruten: 'Omgången avslutades i förtid.' }[o.orsak] || 'Omgången är klar.';
   root.append(el('div', { class: 'vyrubrik' }, el('h2', { text: 'Omgångens resultat' }), el('div', { class: 'dampad', text: orsak + ' · ' + TYPTEXT[o.typ] })));
   root.append(el('div', { class: 'reshuvud' },
     lagskylt(l),
-    el('div', {}, el('div', { class: 'dampad', text: 'Sångare' }), el('div', { css: { 'font-size': '1.6rem', 'font-weight': '800' }, text: medNamn(s) })),
     el('div', { class: 'stort', text: tal(p.poang) + ' poäng' }),
     el('div', { class: 'dampad', text: p.ratt + ' rätt · ' + p.pass + ' pass' + (o.passAvdrag ? ' · avdrag ' + tal(o.passAvdrag) + ' per pass' : '') })));
   if (o.handelser.length || o.slutkort) root.append(el('p', { class: 'dampad', text: 'Klicka på ett kort för att ändra mellan rätt och pass.' }));
@@ -1628,22 +1570,6 @@ function ritaStallning() {
       knapp('Nästa omgång ▶', () => gaTill('redo'), 'primar'),
       sp.status === 'slut' ? knapp('🏆 Slutresultat', () => visa('slut')) : knapp('🏁 Avsluta spelet och visa slutresultat', visaSlut, '', { disabled: !S.omgangar.length }))));
   root.append(byggTopplista(rader, true));
-  // Statistik per sångare
-  const st = sangarstatistik();
-  const tab = el('table', { class: 'stat' }, el('thead', {}, el('tr', {},
-    el('th', { text: 'Sångare' }), el('th', { text: 'Lag nu' }), el('th', { class: 'n', text: 'Omgångar' }), el('th', { class: 'n', text: 'Rätt' }),
-    el('th', { class: 'n', text: 'Pass' }), el('th', { class: 'n', text: 'Poäng' }), el('th', { class: 'n', text: 'Snitt rätt' }), el('th', { class: 'n', text: 'Bästa omgång' }))));
-  const tb = el('tbody');
-  for (const r of st) {
-    const l = r.medlem ? lagMed(r.medlem.lagId) : null;
-    tb.append(el('tr', {}, el('td', { text: medNamn(r.medlem) }),
-      el('td', {}, l ? [el('span', { class: 'fargprick', css: fargCss(l) }), ' ', el('span', { text: lagNamn(l) })] : '–'),
-      el('td', { class: 'n', text: r.omg }), el('td', { class: 'n', text: r.ratt }), el('td', { class: 'n', text: r.pass }),
-      el('td', { class: 'n', text: tal(r.poang) }), el('td', { class: 'n', text: tal(r.ratt / r.omg) }), el('td', { class: 'n', text: r.bast })));
-  }
-  tab.append(tb);
-  root.append(el('section', { class: 'panel', css: { 'margin-top': '1.2rem' } }, el('h3', { text: 'Statistik per sångare' }),
-    st.length ? el('div', { class: 'tabellyta' }, tab) : el('p', { class: 'dampad', text: 'Ingen har sjungit än.' })));
   // Historik
   const poster = S.omgangar.map((o, i) => ({ typ: 'o', tid: o.slutadAt || o.startadAt, o, nr: i + 1 })).concat(S.justeringar.map(j => ({ typ: 'j', tid: j.tid, j })));
   poster.sort((a, b) => (a.tid < b.tid ? 1 : a.tid > b.tid ? -1 : 0));
@@ -1652,7 +1578,7 @@ function ritaStallning() {
     if (x.typ === 'o') {
       const o = x.o, p = omgPoang(o), l = lagMed(o.lagId);
       hist.append(el('div', { class: 'hist-rad', css: fargCss(l) },
-        el('span', { class: 'vad' }, el('b', { text: 'Omgång ' + x.nr + ' · ' + lagNamn(l) }), ' · ' , el('span', { text: '🎤 ' + medNamn(medlemMed(o.sangareId)) }),
+        el('span', { class: 'vad' }, el('b', { text: 'Omgång ' + x.nr + ' · ' + lagNamn(l) }),
           el('span', { class: 'dampad', text: ' · ' + TYPTEXT[o.typ] + ' · ' + p.ratt + ' rätt, ' + p.pass + ' pass' })),
         el('b', { text: medTecken(p.poang) + ' p' }),
         knapp('Visa / rätta', () => { ui.visadOmgang = o.id; visa('resultat'); }, 'liten'),
@@ -1686,7 +1612,7 @@ function ritaSlut() {
     el('div', { class: 'rad-knappar' },
       knapp('Spela igen med samma lag', spelaIgen, 'primar'),
       knapp('Tillbaka till spelet', () => { andra(() => { S.pagaendeSpel.status = 'pagar'; }); gaTill('redo'); }),
-      knapp('Ställning och statistik', () => visa('stallning')))));
+      knapp('Ställning och historik', () => visa('stallning')))));
   if (!rader.length) { root.append(el('p', { text: 'Det finns inga lag.' })); return root; }
   const grupp = n => rader.filter(r => r.plats === n);
   const g1 = grupp(1);
