@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0d24">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sista minuten">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<title>Sista minuten</title>
+<style>
+:root{
+  --bg:#0a0d24; --bg2:#161c4d; --panel:rgba(255,255,255,.07); --panel2:rgba(255,255,255,.12); --kant:rgba(255,255,255,.2);
+  --text:#ffffff; --dampad:#c9cdea; --guld:#ffd23f; --rosa:#ff4fa3; --bla:#49b8ff; --gron:#1fbf66; --rod:#ff4545;
+  --radie:14px;
+  --typ:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --rubrik:"Avenir Next Condensed","Segoe UI","Arial Narrow",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:clamp(15px,.55vw + 9px,21px)}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:var(--typ);color:var(--text);line-height:1.4;
+  background:
+    radial-gradient(60vw 50vh at 12% -10%,rgba(255,79,163,.28),transparent 70%),
+    radial-gradient(60vw 55vh at 92% -5%,rgba(73,184,255,.26),transparent 70%),
+    radial-gradient(80vw 60vh at 50% 115%,rgba(255,210,63,.14),transparent 70%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 55%);
+  background-attachment:fixed;background-color:var(--bg);
+}
+h1,h2,h3{font-family:var(--rubrik);margin:0 0 .5em;line-height:1.1;letter-spacing:.02em}
+h2{font-size:1.7rem;text-transform:uppercase}
+h3{font-size:1.2rem;text-transform:uppercase;color:var(--guld)}
+p{margin:.4em 0}
+a{color:var(--guld)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--guld);outline-offset:2px}
+.dampad{color:var(--dampad)}
+.liten-text{font-size:.85rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Knappar och fält ---------- */
+.knapp{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45em;
+  padding:.55em 1em;border-radius:999px;border:2px solid var(--kant);background:var(--panel2);
+  color:var(--text);font-weight:700;cursor:pointer;touch-action:manipulation;text-decoration:none;
+  transition:background .12s,transform .06s;white-space:nowrap;
+}
+.knapp:hover:not(:disabled){background:rgba(255,255,255,.22)}
+.knapp:active:not(:disabled){transform:translateY(1px)}
+.knapp:disabled{opacity:.45;cursor:not-allowed}
+.knapp.primar{background:linear-gradient(180deg,#ffe27a,var(--guld));color:#1b1300;border-color:#fff3b8;box-shadow:0 4px 0 #a37c00}
+.knapp.primar:hover:not(:disabled){background:linear-gradient(180deg,#fff0a8,#ffdb5c)}
+.knapp.fara{background:#7a0f1c;border-color:#ff8a8a}
+.knapp.fara:hover:not(:disabled){background:#9c1626}
+.knapp.liten{padding:.3em .7em;font-size:.85rem;border-width:1px}
+.knapp.ikon{padding:.3em .55em;min-width:2.1em}
+.knapp.stor{font-size:1.35rem;padding:.7em 1.5em}
+.falt{
+  background:rgba(0,0,0,.35);border:2px solid var(--kant);border-radius:10px;padding:.45em .65em;color:var(--text);min-width:0;
+}
+.falt::placeholder{color:#9da2c9}
+select.falt{padding-right:.4em}
+select.falt option{background:#1a1f4d;color:#fff}
+textarea.falt{width:100%;min-height:9em;resize:vertical}
+input[type=color]{width:2.4em;height:2.4em;padding:0;border:2px solid #fff;border-radius:50%;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:none;border-radius:50%}
+label.rad{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.35em 0}
+label.rad .falt{width:6.5em;text-align:right}
+
+/* ---------- Topp ---------- */
+#topp{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;
+  padding:.5rem 1rem;background:rgba(8,10,30,.88);backdrop-filter:blur(8px);border-bottom:3px solid var(--guld);
+}
+.logga{display:flex;align-items:center;gap:.5rem;font-family:var(--rubrik);font-weight:900;font-style:italic;font-size:1.5rem;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;background:none;border:none;color:var(--text);padding:0}
+.logga svg{width:1.9em;height:1.9em;flex:none}
+.logga b{color:var(--guld)}
+#nav{display:flex;gap:.3rem;flex-wrap:wrap;flex:1}
+#nav .knapp{border-color:transparent;background:transparent}
+#nav .knapp[aria-current=page]{background:var(--panel2);border-color:var(--guld)}
+.toppverktyg{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.sparstatus{display:inline-flex;align-items:center;gap:.4em;padding:.3em .8em;border-radius:999px;border:2px solid var(--kant);font-size:.85rem;font-weight:700;background:rgba(0,0,0,.3)}
+.sparstatus[data-lage=fil]{border-color:var(--gron)}
+.sparstatus[data-lage=fel]{border-color:var(--rod);background:#4a0810}
+
+/* ---------- Layout ---------- */
+#vy{padding:1.2rem clamp(.8rem,2.5vw,2.5rem) 3rem;max-width:1800px;margin:0 auto}
+.panel{background:var(--panel);border:1px solid var(--kant);border-radius:var(--radie);padding:1rem 1.2rem}
+.rutnat{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.rad-knappar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.vyrubrik{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.vyrubrik h2{margin:0}
+.banner{border:2px solid var(--guld);background:rgba(255,210,63,.12);border-radius:var(--radie);padding:.8rem 1.1rem;margin:0 0 1rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner.varning{border-color:var(--rod);background:rgba(255,69,69,.14)}
+
+/* ---------- Start ---------- */
+.hjalte{text-align:center;padding:1.5rem 1rem 2rem;position:relative}
+.skylt{
+  display:inline-block;padding:1.1rem 2.4rem;border-radius:1.6rem;position:relative;
+  background:linear-gradient(180deg,#2a1a6e,#1a0f4a);border:4px solid var(--guld);
+  box-shadow:0 0 0 .5rem rgba(0,0,0,.35),0 0 60px rgba(255,79,163,.45);
+}
+.skylt::before{content:"";position:absolute;inset:.3rem;border-radius:1.25rem;border:.32rem dotted #fff3b0;opacity:.85;pointer-events:none}
+.skylt h1{margin:0;font-size:clamp(2.6rem,8vw,7rem);font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.03em;
+  background:linear-gradient(180deg,#fff,#ffe27a 45%,#ffb300);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 .06em 0 #6b2a00) drop-shadow(0 .1em .25em rgba(0,0,0,.6));padding:0 .15em}
+.hjalte .underrad{font-size:1.25rem;color:var(--dampad);margin:1.2rem auto 1.4rem;max-width:44em}
+kbd{display:inline-block;padding:.05em .5em;border-radius:6px;border:1px solid var(--kant);border-bottom-width:3px;background:rgba(0,0,0,.4);font:inherit;font-size:.85em;font-weight:700}
+.tangenter{display:grid;grid-template-columns:auto 1fr;gap:.3em 1em;align-items:center}
+
+/* ---------- Lag ---------- */
+.lagkort{border-top:.6rem solid var(--f);position:relative}
+.lagkort .lhuvud{display:flex;gap:.5rem;align-items:center;margin-bottom:.6rem}
+.lagkort .lnamn{flex:1;font-size:1.25rem;font-weight:800}
+.lagkort .lnr{font-family:var(--rubrik);font-weight:900;font-size:1.3rem;min-width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;background:var(--f);color:var(--ft)}
+.medrad{display:flex;gap:.35rem;align-items:center;margin:.3rem 0}
+.medrad .falt{flex:1}
+.medrad select.falt{flex:0 1 8.5em}
+.lagfot{display:flex;gap:.4rem;margin-top:.6rem}
+.lagfot .falt{flex:1}
+
+/* ---------- Bilder ---------- */
+.bildverktyg{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.bildnat{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr))}
+.bildkort{background:var(--panel);border:1px solid var(--kant);border-radius:12px;padding:.5rem;display:flex;flex-direction:column;gap:.4rem;content-visibility:auto;contain-intrinsic-size:11rem 17rem}
+.bildkort .tumme{aspect-ratio:1/1;background:#05060f;border-radius:8px;overflow:hidden;display:grid;place-items:center;position:relative}
+.bildkort img{width:100%;height:100%;object-fit:contain}
+.bildkort.av .tumme img{opacity:.3;filter:grayscale(1)}
+.bildkort.saknas .tumme::after{content:"Filen saknas";position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#3a0810 0 12px,#250509 12px 24px);font-weight:800;color:#ffd0d0}
+.bildkort .bid{font-size:.75rem;color:var(--dampad)}
+.bildkort .falt{width:100%}
+.vaxel{display:flex;align-items:center;gap:.45em;font-size:.9rem;font-weight:700;cursor:pointer}
+.vaxel input{width:1.2em;height:1.2em;accent-color:var(--gron)}
+
+/* ---------- Lagskylt ---------- */
+.lagskylt{display:inline-flex;align-items:center;gap:.5em;font-family:var(--rubrik);font-weight:900;text-transform:uppercase;letter-spacing:.03em;
+  background:var(--f);color:var(--ft);padding:.15em .7em;border-radius:.45em;border:.12em solid #fff;max-width:100%}
+.lagskylt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fargprick{display:inline-block;width:1.1em;height:1.1em;border-radius:50%;background:var(--f);border:2px solid #fff;flex:none;vertical-align:middle}
+
+/* ---------- Redo ---------- */
+.redo{text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.4vh;min-height:calc(100vh - 9rem);justify-content:center}
+.redo .etikett{font-size:clamp(1rem,1.6vw,1.8rem);text-transform:uppercase;letter-spacing:.2em;color:var(--guld);font-weight:800}
+.redo .lagskylt{font-size:clamp(2.4rem,7vw,7.5rem)}
+.redo .sangare{font-size:clamp(1.8rem,4.6vw,5rem);font-weight:900;font-family:var(--rubrik)}
+.redo .vandbort{font-size:clamp(1.1rem,2.1vw,2.3rem);font-weight:900;text-transform:uppercase;background:#fff;color:#14002e;border-radius:.5em;padding:.3em 1em;border:.18em dashed var(--rosa)}
+.redo .startknapp{font-size:clamp(1.6rem,3.4vw,3.6rem);padding:.45em 1.6em;margin-top:.5vh}
+.redo .val{display:flex;gap:.8rem 1.2rem;flex-wrap:wrap;justify-content:center;align-items:end;margin-top:1.5vh;padding:.8rem 1rem}
+.redo .val label{display:flex;flex-direction:column;gap:.2rem;text-align:left;font-size:.85rem;font-weight:700;color:var(--dampad)}
+.nedrakning{position:fixed;inset:0;z-index:60;background:#05060f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh}
+.nedrakning .siffra{font-family:var(--rubrik);font-weight:900;font-size:min(55vh,40vw);line-height:1;color:var(--guld);text-shadow:0 0 .2em rgba(255,210,63,.5)}
+.nedrakning .info{font-size:clamp(1.2rem,2.5vw,2.6rem);font-weight:800}
+
+/* ---------- Spel ---------- */
+body[data-vy=spel] #topp{display:none}
+body[data-vy=spel]{overflow:hidden}
+body[data-vy=spel] #vy{padding:0;max-width:none}
+.spel{position:fixed;inset:0;display:grid;grid-template-columns:minmax(11rem,19vw) minmax(0,1fr) minmax(12rem,21vw);background:#04050d;user-select:none;-webkit-user-select:none}
+.sp-sida{display:flex;flex-direction:column;gap:1.5vh;padding:1.5vh 1vw;min-width:0;min-height:0;background:linear-gradient(180deg,#141a45,#0a0d24)}
+.sp-v{border-right:.4vw solid var(--f)}
+.sp-h{border-left:.4vw solid var(--f)}
+.sp-scen{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;padding:.6vh .4vw;background:#04050d}
+.kortbild{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.sp-lag{font-size:clamp(1.2rem,2.3vw,3rem);align-self:stretch;justify-content:center;white-space:normal;text-align:center}
+.sp-lag span{white-space:normal;overflow-wrap:anywhere}
+.sp-sangare{text-align:center;font-size:clamp(.95rem,1.4vw,1.7rem);font-weight:700;color:var(--dampad);overflow-wrap:anywhere}
+.sp-sangare b{color:#fff;display:block;font-size:1.25em}
+.sp-facit{display:flex;flex-direction:column;align-items:center;gap:.6vh;text-align:center;border:3px solid var(--gron);border-radius:var(--radie);background:rgba(0,0,0,.45);padding:1vh .5vw;min-width:0}
+.sp-facit.pass{border-color:#8a90b8;border-style:dashed}
+.sp-facit img{height:11vh;max-width:100%;object-fit:contain;border-radius:6px}
+.sp-facit .etik{font-size:clamp(.8rem,1.05vw,1.2rem);font-weight:700;color:var(--dampad)}
+.sp-facit .fnamn{font-family:var(--rubrik);font-weight:900;font-size:clamp(1.2rem,2vw,2.5rem);line-height:1.05;overflow-wrap:anywhere;max-width:100%}
+.sp-poang{margin-top:auto;text-align:center;background:rgba(0,0,0,.4);border:2px solid var(--kant);border-radius:var(--radie);padding:1vh .5vw}
+.sp-poang .tal{font-family:var(--rubrik);font-weight:900;font-size:min(9vw,20vh);line-height:1;font-variant-numeric:tabular-nums}
+.sp-poang .enhet{font-size:clamp(1rem,1.5vw,1.8rem);font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--guld)}
+.sp-poang .detalj{font-size:clamp(.9rem,1.2vw,1.4rem);color:var(--dampad);font-weight:700}
+.sp-sma{display:grid;grid-template-columns:1fr 1fr;gap:.6vh .4vw;margin-top:auto}
+.sp-sma .knapp{font-size:clamp(.75rem,.95vw,1.05rem);padding:.5em .3em;border-radius:10px;white-space:normal}
+.sp-sma .hel{grid-column:1/-1}
+.timer{text-align:center;border:.35vw solid #fff;border-radius:var(--radie);background:rgba(0,0,0,.5);padding:.5vh 0 1vh}
+.timer .tal{font-family:var(--rubrik);font-weight:900;font-size:min(11.5vw,26vh);line-height:1;font-variant-numeric:tabular-nums}
+.timer .enhet{font-size:clamp(.9rem,1.3vw,1.5rem);font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+.timer .stapel{height:1.2vh;margin:.8vh 1vw 0;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.timer .stapel i{display:block;height:100%;width:100%;background:#fff;transform-origin:left center}
+.timer.rod{border-color:var(--rod);background:#5c0010;color:#fff;border-style:double;border-width:.6vw;box-shadow:0 0 4vw rgba(255,40,40,.7)}
+.timer.rod .tal{color:#ffe1e1}
+.timer.rod .stapel i{background:var(--rod)}
+.sp-svar{display:flex;flex-direction:column;gap:1.5vh;flex:1;min-height:0}
+.svarknapp{flex:1;min-height:0;border-radius:var(--radie);border:.3vw solid #fff;font-family:var(--rubrik);font-weight:900;text-transform:uppercase;cursor:pointer;touch-action:manipulation;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;font-size:clamp(1.5rem,3.2vw,4.2rem);line-height:1;color:#fff;padding:.3em}
+.svarknapp small{font-family:var(--typ);font-size:.3em;font-weight:700;letter-spacing:.05em;text-transform:none;opacity:.9}
+.svarknapp.ratt{background:linear-gradient(180deg,#27d877,#0f8a45);flex:1.5}
+.svarknapp.pass{background:linear-gradient(180deg,#5a6190,#343a66)}
+.svarknapp:disabled{opacity:.4;cursor:not-allowed}
+.svarknapp:active:not(:disabled){filter:brightness(1.2)}
+.paus{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center;padding:2vh 2vw;
+  background:repeating-linear-gradient(45deg,#11163d 0 2.4vw,#0b0f2a 2.4vw 4.8vw)}
+.paus h2{font-size:min(14vw,22vh);margin:0;color:var(--guld);letter-spacing:.1em}
+.paus p{font-size:clamp(1rem,1.8vw,2rem);font-weight:700;margin:0}
+.spelnotis{position:absolute;left:50%;top:2vh;transform:translateX(-50%);background:rgba(0,0,0,.8);border:2px solid var(--guld);border-radius:99px;padding:.3em 1.2em;font-weight:800;font-size:clamp(1rem,1.6vw,1.8rem);pointer-events:none}
+@media (max-height:520px) and (min-aspect-ratio:1/1){
+  .spel{grid-template-columns:minmax(9rem,22vw) minmax(0,1fr) minmax(9rem,24vw)}
+  .sp-sida{gap:1vh;padding:1.2vh 1vw}
+  .sp-facit{flex-direction:row;padding:.5vh .5vw;gap:.4em}.sp-facit img{display:none}.sp-facit .etik{font-size:.7rem}.sp-facit .fnamn{font-size:1rem}
+  .sp-sangare{font-size:.8rem}.sp-lag{font-size:1.05rem}
+  .sp-poang{padding:.5vh}.sp-poang .tal{font-size:15vh}.sp-poang .enhet{display:none}.sp-poang .detalj{font-size:.75rem}
+  .timer .tal{font-size:20vh}.timer .enhet{font-size:.65rem;letter-spacing:.05em}
+  .sp-sma .knapp{padding:.45em .2em;font-size:.72rem}
+  .svarknapp{font-size:1.7rem}
+  .paus h2{font-size:16vh}.paus{gap:1.5vh}
+  .redo{min-height:0;gap:.8vh;justify-content:flex-start}
+  body[data-vy=redo] #vy{padding-top:.4rem}
+  .redo .etikett{font-size:.75rem;letter-spacing:.1em}.redo .lagskylt{font-size:1.7rem}.redo .sangare{font-size:1.5rem}.redo .vandbort{font-size:.95rem}
+  .redo .startknapp{font-size:1.5rem;padding:.35em 1.4em}
+  #nav{flex-wrap:nowrap}.logga span{display:none}
+}
+.redo .lagskylt span,.nedrakning .lagskylt span{white-space:normal;overflow-wrap:anywhere}
+@media (max-aspect-ratio:1/1){
+  .spel{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}
+  .sp-sida{flex-direction:row;align-items:center;flex-wrap:wrap;gap:1vh 2vw;padding:1vh 2vw}
+  .sp-v{border-right:none;border-bottom:.8vh solid var(--f)}
+  .sp-h{border-left:none;border-top:.8vh solid var(--f)}
+  .sp-lag{align-self:center;font-size:1.2rem}
+  .sp-sangare{display:flex;gap:.4em;align-items:baseline;flex-wrap:wrap;text-align:left}
+  .sp-sangare b{display:inline}
+  .sp-poang{margin:0 0 0 auto;padding:.3vh 2vw;display:flex;gap:.5em;align-items:baseline}
+  .sp-poang .tal{font-size:2.2rem}.sp-poang .detalj{display:none}
+  .sp-facit{flex-direction:row;padding:.3vh 2vw;gap:.5em}.sp-facit img{height:2.4rem}.sp-facit .fnamn{font-size:1.2rem}
+  .sp-sma{margin:0;grid-template-columns:repeat(4,auto);width:100%}
+  .sp-sma .hel{grid-column:auto}
+  .timer{padding:.2vh 3vw;display:flex;align-items:baseline;gap:.4em;border-width:3px}
+  .timer .tal{font-size:3rem}.timer .stapel{display:none}
+  .sp-svar{flex-direction:row;flex:1}
+  .svarknapp{font-size:1.6rem;padding:.5em;border-width:3px;min-height:5.5rem}
+  .sp-lag{font-size:1.05rem;max-width:62vw}.sp-sangare{flex:1;overflow-wrap:normal;gap:0 .4em}.sp-poang{order:1}.sp-facit{order:2;flex:1 0 100%;justify-content:center}.sp-sma{order:3}
+}
+.sp-scen.laddar::before{content:"Laddar bilden…";position:absolute;font-size:clamp(1rem,2vw,2rem);font-weight:800;color:var(--dampad)}
+.natvarning{color:#ffd0d0;max-width:34em}
+.spel{height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);touch-action:manipulation}
+#topp{padding-top:max(.4rem,env(safe-area-inset-top))}
+@media (hover:none) and (pointer:coarse){.falt{font-size:max(16px,1em)}.knapp.ikon{min-width:2.6em;min-height:2.6em}}
+
+/* ---------- Resultat ---------- */
+.reshuvud{display:flex;gap:1rem 2rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
+.reshuvud .lagskylt{font-size:clamp(1.6rem,3.4vw,3.6rem)}
+.reshuvud .stort{font-family:var(--rubrik);font-weight:900;font-size:clamp(2rem,5vw,5rem);line-height:1;color:var(--guld)}
+.reskort{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(clamp(8rem,12vw,14rem),1fr))}
+.reskortknapp{background:var(--panel);border:.25rem solid var(--kant);border-radius:12px;padding:.4rem;cursor:pointer;display:flex;flex-direction:column;gap:.3rem;text-align:center;color:#fff}
+.reskortknapp .tumme{aspect-ratio:1/1;background:#05060f;border-radius:8px;overflow:hidden}
+.reskortknapp img{width:100%;height:100%;object-fit:contain;display:block}
+.reskortknapp .utfall{font-family:var(--rubrik);font-weight:900;font-size:1.25rem;text-transform:uppercase;border-radius:6px;padding:.1em}
+.reskortknapp.ratt{border-color:var(--gron)}
+.reskortknapp.ratt .utfall{background:var(--gron);color:#02170a}
+.reskortknapp.pass{border-color:#8a90b8;border-style:dashed}
+.reskortknapp.pass .utfall{background:#454b78}
+.reskortknapp.pass img{opacity:.55}
+.reskortknapp.slutkort{border-color:var(--guld);border-style:dotted;cursor:default}
+.reskortknapp.slutkort .utfall{background:#5b4700}
+.reskortknapp .namn{font-weight:700;font-size:.9rem;overflow-wrap:anywhere;min-height:1.2em}
+
+/* ---------- Ställning ---------- */
+.topplista{display:flex;flex-direction:column;gap:.25em;font-size:clamp(.95rem,min(2.2vw,calc((100vh - 11.5rem) / var(--n,8) / 2.45)),2.6rem)}
+.tl-rad{display:grid;grid-template-columns:2.2em minmax(0,1.3fr) minmax(0,1fr) auto auto;gap:.6em;align-items:center;background:var(--panel);border:1px solid var(--kant);border-left:.5em solid var(--f);border-radius:.4em;padding:.18em .6em}
+.tl-plats{font-family:var(--rubrik);font-weight:900;font-size:1.3em;text-align:center}
+.tl-rad[data-plats="1"] .tl-plats{color:var(--guld)}
+.tl-namn{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:.4em}
+.tl-namn small{font-size:.5em;color:var(--dampad);font-weight:700;white-space:nowrap}
+.tl-stapel{height:.7em;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;border:1px solid var(--kant)}
+.tl-stapel i{display:block;height:100%;background:var(--f);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.35) 0 .25em,transparent .25em .5em)}
+.tl-poang{font-family:var(--rubrik);font-weight:900;font-size:1.35em;min-width:2.4em;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.15}
+.tl-poang small{font-size:.42em;font-family:var(--typ);color:var(--dampad);margin-left:.3em}
+table.stat{width:100%;border-collapse:collapse}
+table.stat th,table.stat td{padding:.4em .6em;text-align:left;border-bottom:1px solid var(--kant)}
+table.stat th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--guld)}
+table.stat td.n,table.stat th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tabellyta{overflow-x:auto}
+.historik{display:flex;flex-direction:column;gap:.35rem}
+.hist-rad{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.35rem .6rem;border-radius:8px;background:rgba(0,0,0,.25);border-left:.4rem solid var(--f)}
+.hist-rad .vad{flex:1;min-width:12em}
+
+/* ---------- Slut ---------- */
+.pall{display:flex;justify-content:center;align-items:flex-end;gap:1.2vw;margin:2vh auto 3vh;max-width:1400px}
+.pallsteg{flex:1;max-width:30rem;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.8vh}
+.pallsteg .lagen{display:flex;flex-direction:column;gap:.5vh;align-items:center;max-width:100%}
+.pallsteg .lagskylt{font-size:clamp(1.1rem,2.6vw,3rem);text-align:center}
+.pallsteg .lagskylt span{white-space:normal;overflow-wrap:anywhere}
+.pallsteg .pp{font-size:clamp(1rem,1.8vw,2rem);font-weight:800}
+.pallsteg .block{width:100%;border-radius:1vw 1vw 0 0;border:3px solid #fff;border-bottom:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:1vh;
+  font-family:var(--rubrik);font-weight:900;font-size:clamp(2.5rem,7vw,7rem);line-height:1;background:linear-gradient(180deg,#3a2f8f,#1c1552)}
+.pallsteg .block small{font-size:.22em;letter-spacing:.15em;text-transform:uppercase}
+.pallsteg[data-plats="1"] .block{height:30vh;background:linear-gradient(180deg,#ffe27a,#c79200);color:#231800}
+.pallsteg[data-plats="2"] .block{height:21vh;background:linear-gradient(180deg,#eef1f7,#8f98ad);color:#14161d}
+.pallsteg[data-plats="3"] .block{height:14vh;background:linear-gradient(180deg,#f0b58a,#9a5424);color:#1f0e00}
+.vinnare{text-align:center;font-family:var(--rubrik);font-weight:900;text-transform:uppercase;font-size:clamp(1.6rem,4vw,4.5rem);margin:.5vh 0;color:var(--guld)}
+
+/* ---------- Dialog och toast ---------- */
+dialog{background:#141a45;color:var(--text);border:3px solid var(--guld);border-radius:var(--radie);padding:1.3rem 1.5rem;max-width:min(42rem,92vw);width:max-content;box-shadow:0 20px 80px rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(3,4,14,.78)}
+dialog h3{font-size:1.4rem;margin-bottom:.6rem}
+dialog .dtext{white-space:pre-line;margin-bottom:1rem}
+dialog .dknappar{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap;margin-top:1.1rem}
+dialog .dform{display:flex;flex-direction:column;gap:.7rem;min-width:min(26rem,80vw)}
+dialog .dform label{display:flex;flex-direction:column;gap:.25rem;font-weight:700}
+.jamfor{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.6rem 0}
+.jamfor .panel{font-size:.95rem}
+#toastar{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:.5rem;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+.toast{background:#fff;color:#14002e;font-weight:800;padding:.6rem 1.2rem;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.5);border:3px solid var(--guld);text-align:center}
+.toast.fel{background:#5c0010;color:#fff;border-color:var(--rod)}
+
+@media (max-width:1200px){
+  .tl-rad{grid-template-columns:2.2em minmax(0,2.8fr) minmax(0,1fr) auto auto}
+}
+@media (max-width:640px){
+  #topp{padding:.4rem .6rem}
+  .logga{font-size:1.15rem}
+  #nav{order:3;flex:1 0 100%;justify-content:space-between;gap:.1rem}
+  #nav .knapp{padding:.45em .55em}
+  .sparstatus{max-width:11rem;font-size:.7rem;padding:.3em .6em}
+  .toppverktyg{margin-left:auto}
+  .medrad{flex-wrap:wrap}
+  .medrad .falt{flex:1 1 8rem}
+  .topplista{font-size:1.15rem}
+  .tl-rad{grid-template-columns:1.8em minmax(0,1fr) auto auto;gap:.4em;padding:.35em .4em}.tl-stapel{display:none}
+  .tl-namn{flex-wrap:wrap;row-gap:0;white-space:normal}.tl-namn>span:nth-child(2){flex:1;overflow-wrap:anywhere;line-height:1.15}.tl-namn small{flex:1 0 100%;font-size:.62em;white-space:normal}
+  .tl-poang{min-width:0}
+  .lagkort .lhuvud{flex-wrap:wrap}.lagkort .lnamn{flex:1 1 calc(100% - 3.5rem)}.lagkort .lhuvud input[type=color]{margin-right:auto}
+  .logga span,#helskarmknapp{display:none}
+  .hjalte{padding:1rem 0 1.4rem}.skylt{padding:.9rem 1.2rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body data-vy="start">
+<header id="topp">
+  <button class="logga" id="logga" type="button" title="Till startsidan">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="22" fill="#1a0f4a" stroke="#ffd23f" stroke-width="5"/><rect x="27" y="4" width="10" height="9" rx="2" fill="#ffd23f"/><path d="M32 36V20" stroke="#ff4fa3" stroke-width="5" stroke-linecap="round"/><path d="M32 36l11 7" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="36" r="3.5" fill="#fff"/><path d="M50 14l5 5" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/></svg>
+    <span>Sista <b>minuten</b></span>
+  </button>
+  <nav id="nav" aria-label="Huvudmeny"></nav>
+  <div class="toppverktyg">
+    <span class="sparstatus" id="sparstatus" role="status" aria-live="polite" data-lage="lokal">…</span>
+    <button class="knapp liten" id="ljudknapp" type="button"></button>
+    <button class="knapp liten" id="helskarmknapp" type="button" title="Helskärm (F)">⛶ Helskärm</button>
+  </div>
+</header>
+<main id="vy"><p id="laser">Läser in speldata…</p></main>
+<div id="toastar" aria-live="polite"></div>
+<script src="bilder.js"></script>
+<script>
+'use strict';
+(function () {
+
+/* =====================================================================
+   Sista minuten – partyspel. All data ligger i S (se nyState).
+   Poäng räknas alltid ut från omgångshistorik + justeringar.
+   ===================================================================== */
+
+const EXPORTNAMN = 'sista-minuten-spel.json';
+const NYCKEL = 'sista-minuten:spel', NYCKEL_TID = 'sista-minuten:tid', NYCKEL_TRASIG = 'sista-minuten:trasig';
+const SCHEMA = 1;
+const FARGER = ['#e63946', '#2f8fff', '#1fbf66', '#ffb703', '#a66bff', '#ff6fb5', '#00c2c7', '#ff7a1a', '#9bd41c', '#c49a6c', '#7986ff', '#e8e8e8'];
+const BILDER0 = Array.isArray(window.BILDER) ? window.BILDER.filter(b => b && typeof b.id === 'string' && typeof b.fil === 'string') : [];
+
+const STANDARDNAMN = new Map(BILDER0.filter(b => typeof b.namn === 'string' && b.namn).map(b => [b.id, b.namn]));   // namn från bilder.js
+
+let S = null;                       // hela speldatat (det som sparas)
+const ui = { vy: 'start', redo: null, visadOmgang: null, bildFilter: 'alla', bildSok: '', nedrakning: null, reloadPaus: false };
+const rt = { kor: false, slutVid: 0, kvarMs: 0, pausad: false, intervall: null, senasteSekund: null, lasTill: 0, redoLas: 0 };
+const lagring = { fel: false };
+const pek = !!window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;      // mobil eller surfplatta
+const tips = t => pek ? '' : ' ' + t;                                                        // tangenttips visas inte på pekskärm
+
+/* ---------- Småhjälp ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const iso = () => new Date().toISOString();
+function uid(p) {
+  const a = new Uint32Array(2); crypto.getRandomValues(a);
+  return p + '_' + a[0].toString(36) + a[1].toString(36);
+}
+function el(tag, attrs, ...barn) {
+  const e = document.createElement(tag);
+  if (attrs) for (const k of Object.keys(attrs)) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'css') { for (const p of Object.keys(v)) e.style.setProperty(p, v[p]); }
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'value' || k === 'checked' || k === 'disabled' || k === 'selected' || k === 'hidden') e[k] = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const b of barn.flat(Infinity)) {
+    if (b == null || b === false) continue;
+    e.append(b.nodeType ? b : document.createTextNode(String(b)));
+  }
+  return e;
+}
+function tal(n) { return String(Math.round(n * 100) / 100).replace('.', ',').replace('-', '−'); }
+function medTecken(n) { return (n > 0 ? '+' : '') + tal(n); }
+function datumText(s) { try { return new Date(s).toLocaleString('sv-SE', { dateStyle: 'short', timeStyle: 'medium' }); } catch (e) { return String(s); } }
+function textfarg(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return '#fff';
+  const n = parseInt(m[1], 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? '#10121f' : '#ffffff';
+}
+function fargCss(lag) { const f = (lag && lag.farg) || '#888888'; return { '--f': f, '--ft': textfarg(f) }; }
+function blanda(a) {                 // Fisher–Yates
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function klamp(v, min, max, std) { v = Number(v); if (!isFinite(v)) return std; return Math.min(max, Math.max(min, v)); }
+
+/* ---------- Data ---------- */
+function nyttSpelObj() { return { id: null, status: 'ingen', startadAt: null, omgang: null, avgorandeKo: [], aterlagdVid: null, senasteOmgangId: null }; }
+function nyBild(b0) {
+  const r = { id: b0.id, fil: b0.fil, namn: STANDARDNAMN.get(b0.id) || '', aktiv: true };
+  if (r.namn) r.namnSatt = true;
+  return r;
+}
+function nyState() {
+  return {
+    schemaVersion: SCHEMA, revision: 0, updatedAt: iso(),
+    installningar: { tidPerOmgang: 60, omgangarPerLag: 3, passAvdrag: 0, ljud: true },
+    lag: [], medlemmar: [],
+    turordning: { sistaLagId: null, hopp: {} },
+    pagaendeSpel: nyttSpelObj(),
+    lek: [], omgangar: [], justeringar: [],
+    bilder: BILDER0.map(nyBild)
+  };
+}
+function arObj(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
+function str(v, std) { return typeof v === 'string' ? v : (std === undefined ? '' : std); }
+function normHandelser(a) {
+  return (Array.isArray(a) ? a : []).filter(h => arObj(h) && typeof h.bildId === 'string')
+    .map(h => ({ bildId: h.bildId, utfall: h.utfall === 'pass' ? 'pass' : 'ratt' }));
+}
+function normOmgang(o, aktiv) {
+  if (!arObj(o) || typeof o.lagId !== 'string') return null;
+  const r = {
+    id: str(o.id) || uid('o'), lagId: o.lagId, sangareId: str(o.sangareId, null),
+    typ: ['vanlig', 'extra', 'avgorande'].includes(o.typ) ? o.typ : 'vanlig',
+    startadAt: str(o.startadAt) || iso(), slutadAt: str(o.slutadAt, null),
+    tidTotal: klamp(o.tidTotal, 1, 3600, 60), kvarMs: klamp(o.kvarMs, 0, 3600000, 0),
+    passAvdrag: klamp(o.passAvdrag, 0, 100, 0),
+    handelser: normHandelser(o.handelser),
+    slutkort: str(o.slutkort, null), orsak: str(o.orsak, null)
+  };
+  if (aktiv) {
+    r.visade = Array.isArray(o.visade) ? o.visade.filter(x => typeof x === 'string') : [];
+    r.aktuelltKort = str(o.aktuelltKort, null);
+  }
+  return r;
+}
+/* Kontrollerar och kompletterar inläst data. Kastar fel om det inte är ett giltigt sparat spel. */
+function normalisera(o) {
+  if (!arObj(o)) throw new Error('Filen innehåller inte ett JSON-objekt.');
+  if (typeof o.schemaVersion !== 'number') throw new Error('schemaVersion saknas.');
+  if (o.schemaVersion > SCHEMA) throw new Error('Filen kommer från en nyare version av spelet.');
+  if (!Array.isArray(o.bilder) || !Array.isArray(o.lag) || !Array.isArray(o.medlemmar)) throw new Error('Obligatoriska listor saknas.');
+  const i = arObj(o.installningar) ? o.installningar : {};
+  const s = {
+    schemaVersion: SCHEMA,
+    revision: Math.max(0, Math.floor(Number(o.revision) || 0)),
+    updatedAt: str(o.updatedAt) || iso(),
+    installningar: {
+      tidPerOmgang: Math.round(klamp(i.tidPerOmgang, 5, 3600, 60)),
+      omgangarPerLag: Math.round(klamp(i.omgangarPerLag, 1, 99, 3)),
+      passAvdrag: klamp(i.passAvdrag, 0, 100, 0),
+      ljud: i.ljud !== false
+    },
+    lag: o.lag.filter(l => arObj(l) && typeof l.id === 'string').map(l => {
+      const r = { id: l.id, namn: str(l.namn), farg: /^#[0-9a-f]{6}$/i.test(l.farg) ? l.farg : FARGER[0] };
+      if (l.borttagen) r.borttagen = true; return r;
+    }),
+    medlemmar: o.medlemmar.filter(m => arObj(m) && typeof m.id === 'string').map(m => {
+      const r = { id: m.id, namn: str(m.namn), lagId: str(m.lagId, null) };
+      if (m.borttagen) r.borttagen = true; return r;
+    }),
+    turordning: { sistaLagId: null, hopp: {} },
+    pagaendeSpel: nyttSpelObj(),
+    lek: Array.isArray(o.lek) ? o.lek.filter(x => typeof x === 'string') : [],
+    omgangar: (Array.isArray(o.omgangar) ? o.omgangar : []).map(x => normOmgang(x, false)).filter(Boolean),
+    justeringar: (Array.isArray(o.justeringar) ? o.justeringar : []).filter(j => arObj(j) && typeof j.lagId === 'string' && isFinite(Number(j.poang)))
+      .map(j => ({ id: str(j.id) || uid('j'), lagId: j.lagId, poang: Number(j.poang), kommentar: str(j.kommentar), tid: str(j.tid) || iso() })),
+    bilder: []
+  };
+  const sedda = new Set();
+  for (const b of o.bilder) {
+    if (!arObj(b) || typeof b.id !== 'string' || sedda.has(b.id)) continue;
+    sedda.add(b.id);
+    const r = { id: b.id, fil: str(b.fil) || (b.id + '.jpg'), namn: str(b.namn), aktiv: b.aktiv !== false };
+    if (b.namnSatt) r.namnSatt = true;
+    if (b.saknas) r.saknas = true;
+    s.bilder.push(r);
+  }
+  if (arObj(o.turordning)) {
+    s.turordning.sistaLagId = str(o.turordning.sistaLagId, null);
+    if (arObj(o.turordning.hopp)) for (const k of Object.keys(o.turordning.hopp)) {
+      const v = Math.floor(Number(o.turordning.hopp[k])); if (v > 0) s.turordning.hopp[k] = v;
+    }
+  }
+  if (arObj(o.pagaendeSpel)) {
+    const p = o.pagaendeSpel, q = s.pagaendeSpel;
+    q.id = str(p.id, null);
+    q.status = ['ingen', 'pagar', 'slut'].includes(p.status) ? p.status : 'ingen';
+    q.startadAt = str(p.startadAt, null);
+    q.omgang = p.omgang ? normOmgang(p.omgang, true) : null;
+    q.avgorandeKo = Array.isArray(p.avgorandeKo) ? p.avgorandeKo.filter(x => typeof x === 'string') : [];
+    q.aterlagdVid = str(p.aterlagdVid, null);
+    q.senasteOmgangId = str(p.senasteOmgangId, null);
+  }
+  return s;
+}
+/* Lägger till bilder från bilder.js som saknas i datat och fyller i listans namn en gång per bild.
+   Namn som användaren har skrivit eller tagit bort ändras aldrig. Returnerar true om något ändrades. */
+function bildSynk() {
+  let andrat = false; const nya = [];
+  for (const b0 of BILDER0) {
+    const b = bildMed(b0.id);
+    if (!b) { S.bilder.push(nyBild(b0)); nya.push(b0.id); andrat = true; }
+    else if (b.fil !== b0.fil || b.saknas) { b.fil = b0.fil; delete b.saknas; andrat = true; }
+    if (b && !b.namnSatt && STANDARDNAMN.has(b.id)) { if (!b.namn) b.namn = STANDARDNAMN.get(b.id); b.namnSatt = true; andrat = true; }
+  }
+  const finns = new Set(BILDER0.map(b => b.id));                                  // bilder i ett importerat spel som inte finns på webben
+  for (const b of S.bilder) if (!finns.has(b.id) && !b.saknas) { b.saknas = true; andrat = true; }
+  if (nya.length && S.lek.length) laggInSlumpat(nya);
+  return andrat;
+}
+function laggInSlumpat(ids) {
+  for (const id of ids) { if (!S.lek.includes(id)) S.lek.splice(Math.floor(Math.random() * (S.lek.length + 1)), 0, id); }
+}
+
+const lagAktiva = () => S.lag.filter(l => !l.borttagen);
+const lagMed = id => S.lag.find(l => l.id === id) || null;
+const medlemMed = id => S.medlemmar.find(m => m.id === id) || null;
+const medlemmarI = lagId => S.medlemmar.filter(m => m.lagId === lagId && !m.borttagen);
+const bildMed = id => S.bilder.find(b => b.id === id) || null;
+const lagNamn = l => l ? ((l.namn || 'Namnlöst lag') + (l.borttagen ? ' (borttaget)' : '')) : 'Okänt lag';
+const medNamn = m => m ? ((m.namn || 'Namnlös') + (m.borttagen ? ' (borttagen)' : '')) : 'Okänd';
+const bildUrl = b => 'bilder/' + encodeURIComponent(b.fil);
+const spelbar = id => { const b = bildMed(id); return !!b && b.aktiv && !b.saknas; };
+
+/* ---------- Poäng (alltid uträknade) ---------- */
+function omgPoang(o) {
+  let r = 0, p = 0;
+  for (const h of o.handelser) { if (h.utfall === 'ratt') r++; else p++; }
+  return { ratt: r, pass: p, poang: r - (o.passAvdrag || 0) * p };
+}
+function stallning() {
+  const rader = lagAktiva().map((l, i) => ({ lag: l, ordning: i, poang: 0, avg: 0, ratt: 0, pass: 0, omg: 0, vanliga: 0, just: 0, plats: 0 }));
+  const per = new Map(rader.map(r => [r.lag.id, r]));
+  for (const o of S.omgangar) {
+    const r = per.get(o.lagId); if (!r) continue;
+    const p = omgPoang(o);
+    if (o.typ === 'avgorande') r.avg += p.poang; else r.poang += p.poang;
+    r.ratt += p.ratt; r.pass += p.pass; r.omg++; if (o.typ === 'vanlig') r.vanliga++;
+  }
+  for (const j of S.justeringar) { const r = per.get(j.lagId); if (r) { r.poang += j.poang; r.just += j.poang; } }
+  rader.sort((a, b) => (b.poang - a.poang) || (b.avg - a.avg) || (a.ordning - b.ordning));
+  rader.forEach((r, i) => {
+    const f = rader[i - 1];
+    r.plats = (f && f.poang === r.poang && f.avg === r.avg) ? f.plats : i + 1;
+  });
+  for (const r of rader) r.delad = rader.filter(x => x.plats === r.plats).length > 1;
+  return rader;
+}
+function sangarstatistik() {
+  const per = new Map();
+  for (const o of S.omgangar) {
+    if (!o.sangareId) continue;
+    let r = per.get(o.sangareId);
+    if (!r) { r = { medlem: medlemMed(o.sangareId), omg: 0, ratt: 0, pass: 0, poang: 0, bast: -Infinity }; per.set(o.sangareId, r); }
+    const p = omgPoang(o);
+    r.omg++; r.ratt += p.ratt; r.pass += p.pass; r.poang += p.poang; r.bast = Math.max(r.bast, p.ratt);
+  }
+  return [...per.values()].sort((a, b) => (b.ratt - a.ratt) || (b.poang - a.poang));
+}
+function harHistorikLag(lagId) { return S.omgangar.some(o => o.lagId === lagId) || S.justeringar.some(j => j.lagId === lagId); }
+function harHistorikMedlem(id) { return S.omgangar.some(o => o.sangareId === id); }
+
+/* ---------- Turordning ---------- */
+function turer(lagId) {
+  return S.omgangar.filter(o => o.lagId === lagId && o.typ === 'vanlig').length + (S.turordning.hopp[lagId] || 0);
+}
+/* Alla i laget ska sjunga innan någon sjunger igen: spela upp historiken och se vilka som återstår i varvet. */
+function nastaSangare(lagId) {
+  const med = medlemmarI(lagId); if (!med.length) return null;
+  const sjungit = new Set();
+  const varvKlart = () => med.every(m => sjungit.has(m.id));
+  for (const o of S.omgangar) {
+    if (o.lagId !== lagId) continue;
+    sjungit.add(o.sangareId);
+    if (varvKlart()) sjungit.clear();
+  }
+  if (varvKlart()) sjungit.clear();
+  return (med.find(m => !sjungit.has(m.id)) || med[0]).id;
+}
+function forslag() {
+  const lag = lagAktiva(); if (!lag.length) return null;
+  const ko = S.pagaendeSpel.avgorandeKo.filter(id => lag.some(l => l.id === id));
+  if (ko.length) return { lagId: ko[0], typ: 'avgorande', sangareId: nastaSangare(ko[0]), allaKlara: false };
+  const t = lag.map(l => turer(l.id)), min = Math.min(...t);
+  const start = lag.findIndex(l => l.id === S.turordning.sistaLagId);
+  let val = lag[0];
+  for (let k = 1; k <= lag.length; k++) {
+    const i = (start + k + lag.length) % lag.length;
+    if (t[i] === min) { val = lag[i]; break; }
+  }
+  const allaKlara = min >= S.installningar.omgangarPerLag;
+  return { lagId: val.id, typ: allaKlara ? 'extra' : 'vanlig', sangareId: nastaSangare(val.id), allaKlara };
+}
+function startHinder() {
+  const lag = lagAktiva();
+  if (lag.length < 2) return 'Det behövs minst 2 lag.';
+  for (const l of lag) if (!medlemmarI(l.id).length) return 'Laget "' + lagNamn(l) + '" behöver minst en medlem.';
+  if (!S.bilder.some(b => b.aktiv && !b.saknas)) return 'Det finns inga aktiva bilder i leken.';
+  return null;
+}
+
+/* ---------- Kortlek ---------- */
+function klaradeSet() {
+  const s = new Set(), fran = S.pagaendeSpel.aterlagdVid, akt = S.pagaendeSpel.omgang;
+  const alla = akt ? S.omgangar.concat([akt]) : S.omgangar;
+  for (const o of alla) {
+    if (fran && o.startadAt <= fran) continue;
+    for (const h of o.handelser) if (h.utfall === 'ratt') s.add(h.bildId);
+  }
+  return s;
+}
+/* Ser till att leken innehåller exakt de kort som inte är klarade (och inte visas just nu). Nya läggs sist. */
+function stadaLek() {
+  const kl = klaradeSet(), akt = S.pagaendeSpel.omgang, cur = akt ? akt.aktuelltKort : null;
+  const sedda = new Set(), ny = [];
+  for (const id of S.lek) {
+    if (sedda.has(id) || kl.has(id) || id === cur || !bildMed(id)) continue;
+    sedda.add(id); ny.push(id);
+  }
+  for (const b of S.bilder) if (!sedda.has(b.id) && !kl.has(b.id) && b.id !== cur) ny.push(b.id);
+  S.lek = ny;
+}
+function nyLek() { S.lek = blanda(S.bilder.map(b => b.id)); }
+function dra() {
+  const o = S.pagaendeSpel.omgang;
+  const kand = [];
+  for (let n = 0; n < S.lek.length && kand.length < 5; n++) if (spelbar(S.lek[n]) && !o.visade.includes(S.lek[n])) kand.push(n);
+  const klar = kand.find(n => bildKlar(S.lek[n]));                               // hellre ett av de närmaste korten som redan är laddat
+  const i = klar !== undefined ? klar : (kand.length ? kand[0] : -1);
+  if (i < 0) { o.aktuelltKort = null; return null; }
+  const id = S.lek.splice(i, 1)[0];
+  o.aktuelltKort = id; o.visade.push(id);
+  return id;
+}
+function nastaKandidater(n) {
+  const o = S.pagaendeSpel.omgang, visade = o ? o.visade : [], r = [];
+  for (const id of S.lek) { if (spelbar(id) && !visade.includes(id)) r.push(id); if (r.length >= n) break; }
+  return r;
+}
+
+/* ---------- Lagring (localStorage) ---------- */
+const lager = {
+  las(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  skriv(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },      // full eller avstängd lagring
+  tabort(k) { try { localStorage.removeItem(k); } catch (e) { /* ignoreras */ } }
+};
+
+/* ---------- Sparning ---------- */
+/* Varje ändring går hit: höjer revisionen och sparar direkt på enheten. */
+function andra(fn) {
+  if (fn) fn();
+  S.revision++; S.updatedAt = iso();
+  spara();
+}
+function spara() {
+  const ok = lager.skriv(NYCKEL, JSON.stringify(S));
+  if (!ok && !lagring.fel) toast('Spelet kunde inte sparas på enheten. Exportera det från Start så att inget går förlorat.', true);
+  lagring.fel = !ok;
+  visaSparstatus();
+}
+function sparlage() {
+  return lagring.fel ? { lage: 'fel', text: '⚠ Fel: kunde inte spara på enheten' } : { lage: 'fil', text: '✔ Sparat på den här enheten' };
+}
+function visaSparstatus() {
+  const s = sparlage(), e = $('#sparstatus');
+  if (e) { e.textContent = s.text; e.dataset.lage = s.lage; }
+}
+/* Spelet är öppet i flera flikar: ta över den nyaste versionen i stället för att skriva över den. */
+window.addEventListener('storage', async e => {
+  if (e.key !== NYCKEL || !e.newValue || !S) return;
+  let ny; try { ny = normalisera(JSON.parse(e.newValue)); } catch (x) { return; }
+  if (ny.revision < S.revision) return;
+  avbrytNedrakning(); stoppaKlocka(); S = ny; ui.redo = null;
+  await efterLaddning(); visa();
+});
+function sammanfatta(st) {
+  return [
+    'Revision ' + st.revision,
+    'Sparad ' + datumText(st.updatedAt),
+    st.lag.filter(l => !l.borttagen).length + ' lag, ' + st.medlemmar.filter(m => !m.borttagen).length + ' medlemmar',
+    st.omgangar.length + ' spelade omgångar',
+    st.bilder.filter(b => b.namn).length + ' bilder med namn'
+  ];
+}
+function exportera() {
+  const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' })), download: EXPORTNAMN });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+function importera() {
+  const gammal = $('#importfil'); if (gammal) gammal.remove();
+  const inp = el('input', { type: 'file', accept: '.json,application/json', id: 'importfil', css: { display: 'none' } });
+  inp.addEventListener('change', async () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    let ny;
+    try { ny = normalisera(JSON.parse((await f.text()).replace(/^\uFEFF/, ''))); }
+    catch (e) { await dialog({ titel: 'Kunde inte importera', text: 'Filen är inte ett sparat spel från Sista minuten.\n' + (e.message || ''), knappar: [{ id: 'ok', text: 'OK', klass: 'primar' }] }); return; }
+    const ok = await bekrafta('Importera spelet?', 'Allt som är sparat på den här enheten ersätts med innehållet i filen:\n• ' + sammanfatta(ny).join('\n• '), { ok: 'Importera och ersätt', fara: true });
+    inp.remove();
+    if (!ok) return;
+    stoppaKlocka(); lager.tabort(NYCKEL_TID);
+    const rev = Math.max(S.revision, ny.revision);
+    S = ny; S.revision = rev; bildSynk();
+    andra();
+    ui.redo = null; ui.visadOmgang = null;
+    await efterLaddning(); visa();
+    toast('Spelet importerades.');
+  });
+  document.body.append(inp);
+  inp.click();
+}
+
+/* ---------- Ljud ---------- */
+const ljud = (() => {
+  let ctx = null;
+  function ac() {
+    if (!S || !S.installningar.ljud) return null;
+    if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { ctx = new C(); } catch (e) { return null; } }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function ton(f, start, langd, typ, vol, f2) {
+    const c = ac(); if (!c) return;
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + start;
+    o.type = typ || 'sine'; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + langd);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + langd);
+    o.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t + langd + 0.03);
+  }
+  return {
+    vack() { ac(); },
+    ratt() { ton(659, 0, 0.13, 'triangle', 0.3); ton(988, 0.1, 0.13, 'triangle', 0.3); ton(1319, 0.2, 0.28, 'triangle', 0.3); },
+    pass() { ton(260, 0, 0.22, 'sawtooth', 0.14, 130); },
+    tick() { ton(1250, 0, 0.06, 'square', 0.12); },
+    rakna() { ton(520, 0, 0.16, 'triangle', 0.25); },
+    start() { ton(1040, 0, 0.45, 'triangle', 0.3); },
+    slut() { ton(196, 0, 1.2, 'sawtooth', 0.2); ton(147, 0, 1.2, 'square', 0.12); ton(98, 0, 1.2, 'sawtooth', 0.18); }
+  };
+})();
+
+/* ---------- Klocka (performance.now) ---------- */
+function tidKvar() { return rt.kor ? Math.max(0, rt.slutVid - performance.now()) : rt.kvarMs; }
+function startaKlocka() {
+  if (rt.kor) return;
+  rt.slutVid = performance.now() + rt.kvarMs; rt.kor = true;
+  rt.senasteSekund = Math.ceil(rt.kvarMs / 1000);
+  if (!rt.intervall) rt.intervall = setInterval(tick, 100);
+}
+function stoppaKlocka() {
+  if (rt.kor) { rt.kvarMs = Math.max(0, rt.slutVid - performance.now()); rt.kor = false; }
+  if (rt.intervall) { clearInterval(rt.intervall); rt.intervall = null; }
+}
+function tick() {
+  if (!rt.kor || !S.pagaendeSpel.omgang) { stoppaKlocka(); return; }
+  const kvar = tidKvar();
+  visaTid(kvar);
+  const sek = Math.ceil(kvar / 1000);
+  if (sek !== rt.senasteSekund) {
+    rt.senasteSekund = sek;
+    if (sek >= 1 && sek <= 5) ljud.tick();
+    sparaTimer(kvar);                                   // ungefär en gång per sekund
+  }
+  if (kvar <= 0) avslutaOmgang('tid');
+}
+function sparaTimer(kvar) {
+  const o = S.pagaendeSpel.omgang; if (!o) return;
+  lager.skriv(NYCKEL_TID, JSON.stringify({ omgangId: o.id, kvarMs: Math.round(kvar) }));
+}
+
+/* ---------- Omgång ---------- */
+function startaOmgang(lagId, sangareId, typ) {
+  const sp = S.pagaendeSpel;
+  andra(() => {
+    if (sp.status === 'ingen' || !sp.id) { sp.id = uid('s'); sp.startadAt = iso(); if (!S.lek.length) nyLek(); }
+    sp.status = 'pagar';
+    stadaLek();
+    const tid = S.installningar.tidPerOmgang;
+    sp.omgang = {
+      id: uid('o'), lagId, sangareId, typ, startadAt: iso(), slutadAt: null,
+      tidTotal: tid, kvarMs: tid * 1000, passAvdrag: S.installningar.passAvdrag,
+      handelser: [], visade: [], aktuelltKort: null, slutkort: null, orsak: null
+    };
+    dra();
+  });
+  rt.kvarMs = sp.omgang.kvarMs; rt.pausad = false; rt.kor = false; rt.lasTill = performance.now() + 300; ui.reloadPaus = false;
+  if (!sp.omgang.aktuelltKort) { avslutaOmgang('kort'); return; }
+  visa('spel');
+  startaKlocka();
+}
+function svar(utfall) {
+  const o = S.pagaendeSpel.omgang;
+  if (!o || rt.pausad || !rt.kor || !o.aktuelltKort) return;
+  const nu = performance.now();
+  if (nu < rt.lasTill) return;                          // spärr mot dubbeltryck
+  if (tidKvar() <= 0) return;
+  rt.lasTill = nu + 300;
+  const id = o.aktuelltKort;
+  o.handelser.push({ bildId: id, utfall });
+  if (utfall === 'pass') S.lek.push(id);                // passade kort läggs sist
+  o.aktuelltKort = null;
+  dra();
+  o.kvarMs = Math.round(tidKvar());
+  if (utfall === 'ratt') ljud.ratt(); else ljud.pass();
+  if (!o.aktuelltKort) { avslutaOmgang('kort'); return; }
+  andra();
+  uppdateraSpel();
+}
+function angra() {
+  const o = S.pagaendeSpel.omgang;
+  if (!o || rt.pausad || !rt.kor || !o.handelser.length) return;
+  const nu = performance.now();
+  if (nu < rt.lasTill) return;
+  rt.lasTill = nu + 300;
+  const h = o.handelser.pop(), cur = o.aktuelltKort;
+  if (cur) { S.lek.unshift(cur); o.visade = o.visade.filter(x => x !== cur); }
+  if (h.utfall === 'pass') { const i = S.lek.lastIndexOf(h.bildId); if (i >= 0) S.lek.splice(i, 1); }
+  o.aktuelltKort = h.bildId;
+  if (!o.visade.includes(h.bildId)) o.visade.push(h.bildId);
+  o.kvarMs = Math.round(tidKvar());
+  andra();
+  uppdateraSpel();
+  spelnotis('Ångrade senaste ' + (h.utfall === 'ratt' ? 'rätt' : 'pass'));
+}
+function pausa() {
+  const o = S.pagaendeSpel.omgang; if (!o || rt.pausad) return;
+  stoppaKlocka(); rt.pausad = true;
+  andra(() => { o.kvarMs = Math.round(rt.kvarMs); });
+  sparaTimer(rt.kvarMs);
+  uppdateraSpel();
+}
+function fortsatt() {
+  const o = S.pagaendeSpel.omgang; if (!o || !rt.pausad) return;
+  rt.pausad = false; ui.reloadPaus = false; ui.natPaus = false; rt.lasTill = performance.now() + 300;
+  ljud.vack();
+  startaKlocka();
+  uppdateraSpel();
+}
+function vaxlaPaus() { if (rt.pausad) fortsatt(); else pausa(); }
+function avslutaOmgang(orsak) {
+  const sp = S.pagaendeSpel, o = sp.omgang; if (!o) return;
+  stoppaKlocka();                                       // klockan kan aldrig fortsätta efter detta
+  const kvar = orsak === 'tid' ? 0 : Math.round(rt.kvarMs);
+  rt.pausad = false; rt.kvarMs = 0;
+  let klar;
+  andra(() => {
+    let slutkort = null;
+    if (o.aktuelltKort) { slutkort = o.aktuelltKort; S.lek.push(slutkort); }   // räknas varken som rätt eller pass, läggs sist
+    klar = {
+      id: o.id, lagId: o.lagId, sangareId: o.sangareId, typ: o.typ, startadAt: o.startadAt, slutadAt: iso(),
+      tidTotal: o.tidTotal, kvarMs: kvar, passAvdrag: o.passAvdrag, handelser: o.handelser, slutkort, orsak
+    };
+    S.omgangar.push(klar);
+    sp.omgang = null; sp.senasteOmgangId = klar.id;
+    if (klar.typ === 'vanlig') S.turordning.sistaLagId = klar.lagId;
+    if (klar.typ === 'avgorande') sp.avgorandeKo = sp.avgorandeKo.filter(x => x !== klar.lagId);
+  });
+  lager.tabort(NYCKEL_TID);
+  if (orsak === 'tid') ljud.slut();
+  ui.visadOmgang = klar.id; ui.redo = null;
+  visa('resultat');
+}
+function kastaOmgang() {
+  const sp = S.pagaendeSpel, o = sp.omgang; if (!o) return;
+  stoppaKlocka(); rt.pausad = false; rt.kvarMs = 0;
+  andra(() => {
+    if (o.aktuelltKort) S.lek.unshift(o.aktuelltKort);
+    sp.omgang = null;
+    stadaLek();
+  });
+  lager.tabort(NYCKEL_TID);
+  ui.redo = null;
+  visa('redo');
+}
+function hittaOmgang(id) { return S.omgangar.find(o => o.id === id) || null; }
+function vaxlaUtfall(omgId, idx) {
+  const o = hittaOmgang(omgId); if (!o || !o.handelser[idx]) return;
+  andra(() => { const h = o.handelser[idx]; h.utfall = h.utfall === 'ratt' ? 'pass' : 'ratt'; stadaLek(); });
+}
+function slutkortRatt(omgId) {
+  const o = hittaOmgang(omgId); if (!o || !o.slutkort) return;
+  andra(() => { o.handelser.push({ bildId: o.slutkort, utfall: 'ratt' }); o.slutkort = null; stadaLek(); });
+}
+function taBortOmgang(omgId) {
+  andra(() => {
+    S.omgangar = S.omgangar.filter(o => o.id !== omgId);
+    if (S.pagaendeSpel.senasteOmgangId === omgId) S.pagaendeSpel.senasteOmgangId = null;
+    stadaLek();
+  });
+}
+
+/* ---------- Bildladdning – tål dåligt nät ---------- */
+const bildCache = new Map(), FORLADDA = 3;
+function bildKlar(id) { const im = bildCache.get(id); return !!im && im.complete && im.naturalWidth > 0; }
+function laddaBild(id) {
+  let im = bildCache.get(id);
+  if (!im) {
+    const b = bildMed(id); if (!b) return null;
+    im = new Image(); let forsok = 0;
+    im.alt = 'Artistbild'; im.className = 'kortbild'; im.draggable = false; im.decoding = 'sync';
+    im.addEventListener('load', () => { if (sv && sv.visad === im) sv.scen.classList.remove('laddar'); });
+    im.addEventListener('error', () => {
+      if (bildCache.get(id) !== im) return;
+      if (++forsok <= 4) setTimeout(() => { if (bildCache.get(id) === im) im.src = bildUrl(b); }, 1000 * forsok);
+      else bildCache.delete(id);                                                  // börjar om nästa gång bilden behövs
+      const o = S.pagaendeSpel.omgang;
+      if (o && o.aktuelltKort === id && rt.kor) bytEllerPausa();
+    });
+    im.src = bildUrl(b);
+    bildCache.set(id, im);
+    if (im.decode) im.decode().catch(() => {});
+  }
+  return im;
+}
+/* Bilden som ska visas går inte att ladda. Kortet förbrukas aldrig: ta ett laddat kort i stället, annars pausas klockan. */
+function bytEllerPausa() {
+  const o = S.pagaendeSpel.omgang; if (!o || !rt.kor || !o.aktuelltKort || bildKlar(o.aktuelltKort)) return;
+  const i = S.lek.findIndex(id => spelbar(id) && !o.visade.includes(id) && bildKlar(id));
+  if (i < 0) { ui.natPaus = true; pausa(); return; }
+  const gammalt = o.aktuelltKort, nytt = S.lek.splice(i, 1)[0];
+  o.visade = o.visade.filter(x => x !== gammalt); o.visade.push(nytt); o.aktuelltKort = nytt;
+  S.lek.splice(Math.min(5, S.lek.length), 0, gammalt);
+  o.kvarMs = Math.round(tidKvar());
+  andra(); uppdateraSpel();
+}
+function forladda() {
+  const o = S.pagaendeSpel.omgang, nasta = nastaKandidater(FORLADDA), behall = new Set(nasta);
+  if (o) { behall.add(o.aktuelltKort); for (const h of o.handelser.slice(-1)) behall.add(h.bildId); }
+  for (const id of [...bildCache.keys()]) if (!behall.has(id)) bildCache.delete(id);      // håll nere minnet på mobiler
+  nasta.forEach(laddaBild);
+}
+
+/* ---------- Spelhantering ---------- */
+function rensaBorttagna() {
+  S.lag = S.lag.filter(l => !l.borttagen);
+  S.medlemmar = S.medlemmar.filter(m => !m.borttagen && S.lag.some(l => l.id === m.lagId));
+}
+function nollstallSpel() {
+  S.omgangar = []; S.justeringar = [];
+  S.turordning = { sistaLagId: null, hopp: {} };
+  S.pagaendeSpel = nyttSpelObj();
+  S.lek = [];
+  rensaBorttagna();
+}
+function borjaSpel() {
+  const sp = S.pagaendeSpel;
+  sp.id = uid('s'); sp.status = 'pagar'; sp.startadAt = iso(); sp.avgorandeKo = []; sp.aterlagdVid = null;
+  nyLek();
+}
+async function nyttSpelBehallLag() {
+  const harData = S.omgangar.length || S.justeringar.length;
+  const ok = await bekrafta('Nytt spel, behåll lagen?', (harData ? 'Alla poäng, omgångar och justeringar tas bort. ' : '') + 'Lagen, medlemmarna och bildernas namn finns kvar, och leken blandas om.', { ok: 'Starta nytt spel', fara: !!harData });
+  if (!ok) return false;
+  stoppaKlocka();
+  andra(nollstallSpel);
+  ui.redo = null; ui.visadOmgang = null;
+  toast('Nytt spel – lagen är kvar.');
+  return true;
+}
+async function rensaAllt() {
+  const kryss = el('input', { type: 'checkbox', checked: true });
+  const val = await dialog({
+    titel: 'Rensa allt?',
+    text: 'Alla lag, medlemmar, poäng och all historik tas bort. Det går inte att ångra.',
+    innehall: el('label', { class: 'vaxel' }, kryss, 'Behåll dina ändringar av bildernas namn och av/på-status'),
+    knappar: [{ id: 'avbryt', text: 'Avbryt' }, { id: 'ja', text: 'Rensa allt', klass: 'fara' }]
+  });
+  if (val !== 'ja') return;
+  stoppaKlocka();
+  const rev = S.revision, bilder = S.bilder, inst = S.installningar;
+  S = nyState(); S.revision = rev; S.installningar.ljud = inst.ljud;
+  if (kryss.checked) { S.bilder = bilder; bildSynk(); }
+  andra();
+  lager.tabort(NYCKEL_TID);
+  ui.redo = null; ui.visadOmgang = null;
+  visa('start');
+  toast('Allt är rensat.');
+}
+
+/* ---------- Efter inläsning ---------- */
+async function efterLaddning() {
+  const o = S.pagaendeSpel.omgang;
+  stoppaKlocka();
+  if (!o) { rt.pausad = false; if (ui.vy === 'spel') ui.vy = 'start'; return; }
+  let t = null; try { t = JSON.parse(lager.las(NYCKEL_TID)); } catch (e) { /* ignoreras */ }
+  rt.kvarMs = (t && t.omgangId === o.id && typeof t.kvarMs === 'number' && t.kvarMs <= o.kvarMs) ? t.kvarMs : o.kvarMs;
+  rt.pausad = true; rt.kor = false; ui.reloadPaus = true;      // återupptas alltid pausad med bilden dold
+  ui.vy = 'spel';
+  if (!o.aktuelltKort) dra();
+  if (!o.aktuelltKort) avslutaOmgang('kort');
+  else if (rt.kvarMs <= 0) avslutaOmgang('tid');
+}
+
+/* =====================================================================
+   Gränssnitt
+   ===================================================================== */
+
+/* ---------- Dialog och toast ---------- */
+function dialog(opt) {
+  return new Promise(res => {
+    const d = el('dialog');
+    let klart = false;
+    const stang = v => { if (klart) return; klart = true; try { d.close(); } catch (e) { /* redan stängd */ } d.remove(); res(v); };
+    d.append(el('h3', { text: opt.titel }));
+    if (opt.text) d.append(el('div', { class: 'dtext', text: opt.text }));
+    if (opt.innehall) d.append(opt.innehall);
+    const rad = el('div', { class: 'dknappar' });
+    for (const k of opt.knappar) rad.append(el('button', { type: 'button', class: 'knapp ' + (k.klass || ''), text: k.text, onclick: () => stang(k.id) }));
+    d.append(rad);
+    d.addEventListener('cancel', e => { e.preventDefault(); stang(null); });
+    if (opt.enter) d.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') { e.preventDefault(); stang(opt.enter); }
+    });
+    document.body.append(d);
+    d.showModal();
+    const f = opt.fokus || (opt.fokusForsta ? rad.firstElementChild : (rad.querySelector('.primar') || rad.lastElementChild));
+    if (f) { f.focus(); if (f.select && f.tagName === 'INPUT') f.select(); }
+  });
+}
+async function bekrafta(titel, text, o) {
+  o = o || {};
+  const v = await dialog({
+    titel, text,
+    knappar: [{ id: 'nej', text: o.avbryt || 'Avbryt' }, { id: 'ja', text: o.ok || 'OK', klass: o.fara ? 'fara' : 'primar' }],
+    fokusForsta: !!o.fara
+  });
+  return v === 'ja';
+}
+function dialogOppen() { return !!document.querySelector('dialog[open]'); }
+function toast(text, fel) {
+  const t = el('div', { class: 'toast' + (fel ? ' fel' : ''), text });
+  $('#toastar').append(t);
+  setTimeout(() => t.remove(), fel ? 7000 : 4000);
+}
+function knapp(text, onclick, klass, attrs) {
+  return el('button', Object.assign({ type: 'button', class: 'knapp ' + (klass || ''), text, onclick }, attrs || {}));
+}
+function lagskylt(l, klass) {
+  return el('div', { class: 'lagskylt ' + (klass || ''), css: fargCss(l) }, el('span', { text: lagNamn(l) }));
+}
+
+/* ---------- Navigering ---------- */
+const NAV = [['start', 'Start'], ['lag', 'Lag'], ['bilder', 'Bilder'], ['redo', 'Spela'], ['stallning', 'Ställning']];
+let senasteVy = null, sv = null;
+function gaTill(vy) { if (vy === 'redo') ui.redo = null; visa(vy); }
+function visaSnart() { setTimeout(() => visa(), 0); }
+function visa(vy) {
+  if (vy) ui.vy = vy;
+  if (S.pagaendeSpel.omgang) ui.vy = 'spel'; else if (ui.vy === 'spel') ui.vy = 'redo';
+  if (ui.vy !== 'redo') avbrytNedrakning();
+  const main = $('#vy');
+  const akt = document.activeElement;
+  const k = ui.fokus || (akt && main.contains(akt) && akt.dataset ? akt.dataset.k : null);
+  ui.fokus = null;
+  const y = window.scrollY, samma = senasteVy === ui.vy;
+  document.body.dataset.vy = ui.vy;
+  $('#nav').replaceChildren(...NAV.map(([v, t]) => el('button', { type: 'button', class: 'knapp liten', 'aria-current': ui.vy === v ? 'page' : null, text: t, onclick: () => gaTill(v) })));
+  visaSparstatus(); visaLjudknapp();
+  sv = null;
+  const ritare = { start: ritaStart, lag: ritaLag, bilder: ritaBilder, redo: ritaRedo, spel: ritaSpel, resultat: ritaResultat, stallning: ritaStallning, slut: ritaSlut };
+  main.replaceChildren(ritare[ui.vy]());
+  if (ui.vy === 'spel') uppdateraSpel();
+  window.scrollTo(0, samma ? y : 0);
+  senasteVy = ui.vy;
+  if (k) { const e = main.querySelector('[data-k="' + CSS.escape(k) + '"]'); if (e) e.focus(); }
+}
+function visaLjudknapp() {
+  const pa = S.installningar.ljud;
+  for (const b of document.querySelectorAll('[data-ljudknapp]')) { b.textContent = pa ? '🔊 Ljud på' : '🔇 Ljud av'; b.setAttribute('aria-pressed', String(pa)); b.title = 'Klicka för att ' + (pa ? 'stänga av' : 'slå på') + ' ljudet'; }
+}
+function vaxlaLjud() { andra(() => { S.installningar.ljud = !S.installningar.ljud; }); visaLjudknapp(); if (S.installningar.ljud) ljud.rakna(); }
+function helskarm() {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+}
+function kortKvar() {
+  if (S.pagaendeSpel.status === 'ingen') return S.bilder.filter(b => b.aktiv && !b.saknas).length;
+  const kl = klaradeSet();
+  return S.bilder.filter(b => b.aktiv && !b.saknas && !kl.has(b.id)).length;
+}
+
+/* ---------- 1. Start ---------- */
+function startaSpel() {
+  const h = startHinder(); if (h) { toast(h, true); return; }
+  andra(borjaSpel);
+  gaTill('redo');
+}
+async function spelaIgen() {
+  if (!(await nyttSpelBehallLag())) return;
+  if (startHinder()) { visa('lag'); return; }
+  andra(borjaSpel);
+  gaTill('redo');
+}
+function visaSlut() {
+  if (S.pagaendeSpel.status !== 'slut') andra(() => { S.pagaendeSpel.status = 'slut'; });
+  visa('slut');
+}
+function nummerfalt(etikett, nyckel, min, max, steg, heltal) {
+  const inp = el('input', { class: 'falt', type: 'number', min, max, step: steg, value: S.installningar[nyckel], inputmode: 'decimal' });
+  inp.addEventListener('change', () => {
+    let v = klamp(String(inp.value).replace(',', '.'), min, max, S.installningar[nyckel]);
+    if (heltal) v = Math.round(v);
+    inp.value = v;
+    if (v !== S.installningar[nyckel]) andra(() => { S.installningar[nyckel] = v; });
+  });
+  return el('label', { class: 'rad' }, el('span', { text: etikett }), inp);
+}
+function ritaStart() {
+  const sp = S.pagaendeSpel, hinder = startHinder();
+  const root = el('div');
+  const hj = el('section', { class: 'hjalte' },
+    el('div', { class: 'skylt' }, el('h1', { text: 'Sista minuten' })),
+    el('p', { class: 'underrad', text: 'En i laget ser bilden och sjunger artistens låtar. Hur många artister hinner laget komma på innan tiden är ute?' }));
+  const kn = el('div', { class: 'rad-knappar', css: { 'justify-content': 'center' } });
+  if (sp.status === 'pagar') {
+    kn.append(knapp('▶ Fortsätt pågående spel', () => gaTill('redo'), 'primar stor'), knapp('Ställning', () => visa('stallning'), 'stor'));
+  } else if (sp.status === 'slut') {
+    kn.append(knapp('🏆 Visa slutresultat', () => visa('slut'), 'primar stor'), knapp('Spela igen med samma lag', spelaIgen, 'stor'));
+  } else {
+    kn.append(knapp('▶ Starta spelet', startaSpel, 'primar stor', { disabled: !!hinder }));
+    if (hinder) kn.append(knapp('Gå till Lag', () => visa('lag'), 'stor'));
+  }
+  hj.append(kn);
+  if (sp.status === 'pagar' || sp.status === 'slut') {
+    const st = stallning(), led = st.filter(r => r.plats === 1);
+    hj.append(el('p', { class: 'dampad', text: S.omgangar.length + ' omgångar spelade' + (S.omgangar.length && led.length ? ' · Leder: ' + led.map(r => lagNamn(r.lag)).join(', ') + ' (' + tal(led[0].poang) + ' p)' : '') }));
+  } else if (hinder) hj.append(el('p', { class: 'dampad', text: hinder }));
+  root.append(hj);
+
+  const nat = el('div', { class: 'rutnat' });
+  // Inställningar
+  nat.append(el('section', { class: 'panel' }, el('h3', { text: 'Inställningar' }),
+    nummerfalt('Tid per omgång (sekunder)', 'tidPerOmgang', 5, 3600, 5, true),
+    nummerfalt('Omgångar per lag', 'omgangarPerLag', 1, 99, 1, true),
+    nummerfalt('Poängavdrag för pass', 'passAvdrag', 0, 100, 0.5, false),
+    el('p', { class: 'dampad liten-text', text: 'Ändringar gäller från nästa omgång.' })));
+  // Kortlek
+  const tot = S.bilder.length, av = S.bilder.filter(b => !b.aktiv).length, sak = S.bilder.filter(b => b.saknas).length, namn = S.bilder.filter(b => b.namn).length;
+  nat.append(el('section', { class: 'panel' }, el('h3', { text: 'Kortlek' }),
+    el('p', {}, el('b', { text: tot + ' kort' }), ' i leken'),
+    el('p', { class: 'dampad', text: (tot - av) + ' påslagna · ' + av + ' avstängda · ' + sak + ' saknar fil · ' + namn + ' har namn' }),
+    sp.status !== 'ingen' ? el('p', { text: 'Kvar att spela i det här spelet: ' + kortKvar() + ' kort' }) : null,
+    el('div', { class: 'rad-knappar' }, knapp('Hantera bilder', () => visa('bilder')))));
+  // Sparning
+  nat.append(el('section', { class: 'panel' }, el('h3', { text: 'Sparning' }),
+    el('p', {}, 'Status: ', el('b', { text: sparlage().text })),
+    el('p', { class: 'dampad', text: 'Lag och poäng sparas automatiskt i den här webbläsaren. De syns inte på andra enheter och försvinner om du rensar webbläsarens data. Exportera för en säkerhetskopia eller för att flytta spelet till en annan enhet.' }),
+    el('div', { class: 'rad-knappar' }, knapp('Exportera spelet', exportera, 'liten'), knapp('Importera spelet', importera, 'liten'))));
+  // Spelhantering
+  nat.append(el('section', { class: 'panel' }, el('h3', { text: 'Nytt spel' }),
+    el('p', { class: 'dampad', text: 'Börja om med samma lag, eller töm allt och börja från början.' }),
+    el('div', { class: 'rad-knappar' },
+      knapp('Nytt spel, behåll lagen', async () => { if (await nyttSpelBehallLag()) visa('start'); }),
+      knapp('Rensa allt', rensaAllt, 'fara'))));
+  // Kortkommandon
+  const tg = el('div', { class: 'tangenter' });
+  const rad = (t, f) => { tg.append(el('span', {}, t.map((x, i) => [i ? ' ' : '', el('kbd', { text: x })])), el('span', { text: f })); };
+  rad(['Mellanslag', 'Enter', 'PageDown'], 'Rätt (och Starta i Redo-vyn)');
+  rad(['→', 'PageUp'], 'Pass');
+  rad(['P'], 'Paus – döljer bilden');
+  rad(['Z'], 'Ångra senaste rätt eller pass');
+  rad(['F'], 'Helskärm');
+  if (!pek) nat.append(el('section', { class: 'panel' }, el('h3', { text: 'Kortkommandon' }), tg,
+    el('p', { class: 'dampad liten-text', text: 'PageDown och PageUp gör att en presentationsklicker fungerar.' })));
+  root.append(nat);
+  return root;
+}
+
+/* ---------- 2. Lag ---------- */
+function ledigFarg() {
+  const anv = new Set(lagAktiva().map(l => l.farg.toLowerCase()));
+  return FARGER.find(f => !anv.has(f)) || FARGER[Math.floor(Math.random() * FARGER.length)];
+}
+function laggTillLag() {
+  let id;
+  andra(() => { id = uid('l'); S.lag.push({ id, namn: 'Lag ' + (lagAktiva().length + 1), farg: ledigFarg() }); });
+  ui.fokus = 'ln:' + id; visa();
+}
+function flyttaLag(id, d) {
+  const akt = lagAktiva(), i = akt.findIndex(l => l.id === id), j = i + d;
+  if (i < 0 || j < 0 || j >= akt.length) return;
+  const a = S.lag.indexOf(akt[i]), b = S.lag.indexOf(akt[j]);
+  andra(() => { const t = S.lag[a]; S.lag[a] = S.lag[b]; S.lag[b] = t; });
+  visa();
+}
+async function taBortLag(id) {
+  const l = lagMed(id); if (!l) return;
+  const med = medlemmarI(id), hist = harHistorikLag(id);
+  if (hist || med.length) {
+    const ok = await bekrafta('Ta bort laget?', hist
+      ? 'Laget "' + lagNamn(l) + '" har poäng eller spelade omgångar. Laget tas bort ur ställningen, men omgångarna finns kvar i historiken.'
+      : 'Laget "' + lagNamn(l) + '" och dess ' + med.length + ' medlemmar tas bort.', { ok: 'Ta bort laget', fara: true });
+    if (!ok) return;
+  }
+  andra(() => {
+    for (const m of med) { if (harHistorikMedlem(m.id)) m.borttagen = true; else S.medlemmar = S.medlemmar.filter(x => x.id !== m.id); }
+    if (hist) l.borttagen = true; else S.lag = S.lag.filter(x => x.id !== id);
+    S.pagaendeSpel.avgorandeKo = S.pagaendeSpel.avgorandeKo.filter(x => x !== id);
+  });
+  ui.redo = null; visa();
+}
+function laggTillMedlem(lagId, namn) {
+  namn = String(namn || '').trim().slice(0, 40); if (!namn) return;
+  andra(() => { S.medlemmar.push({ id: uid('m'), namn, lagId }); });
+  ui.fokus = 'ny:' + lagId; visa();
+}
+async function taBortMedlem(id) {
+  const m = medlemMed(id); if (!m) return;
+  const hist = harHistorikMedlem(id);
+  if (hist) {
+    const ok = await bekrafta('Ta bort medlemmen?', '"' + medNamn(m) + '" har sjungit i spelade omgångar. Lagets poäng och historiken finns kvar, men medlemmen tas bort ur laget.', { ok: 'Ta bort', fara: true });
+    if (!ok) return;
+  }
+  andra(() => { if (hist) m.borttagen = true; else S.medlemmar = S.medlemmar.filter(x => x.id !== id); });
+  ui.redo = null; visa();
+}
+function flyttaMedlem(id, lagId) {
+  const m = medlemMed(id); if (!m || !lagMed(lagId)) return;
+  andra(() => { m.lagId = lagId; S.medlemmar = S.medlemmar.filter(x => x !== m); S.medlemmar.push(m); });
+  ui.redo = null; visa();
+}
+function ordnaMedlem(id, d) {
+  const m = medlemMed(id); if (!m) return;
+  const med = medlemmarI(m.lagId), i = med.indexOf(m), j = i + d;
+  if (j < 0 || j >= med.length) return;
+  const a = S.medlemmar.indexOf(med[i]), b = S.medlemmar.indexOf(med[j]);
+  andra(() => { const t = S.medlemmar[a]; S.medlemmar[a] = S.medlemmar[b]; S.medlemmar[b] = t; });
+  ui.fokus = null; visa();
+}
+async function slumpaDialog(forval) {
+  const befintliga = lagAktiva().flatMap(l => medlemmarI(l.id).map(m => m.namn)).filter(Boolean);
+  const ta = el('textarea', { class: 'falt', placeholder: 'Ett namn per rad (eller med komma emellan)' });
+  ta.value = forval ? forval.text : befintliga.join('\n');
+  const antal = el('input', { class: 'falt', type: 'number', min: 2, max: 50, value: forval ? forval.antal : Math.max(2, lagAktiva().length) });
+  const harData = !!(S.omgangar.length || S.justeringar.length);
+  const val = await dialog({
+    titel: 'Slumpa lag',
+    text: 'Klistra in alla deltagare. Namnen blandas och fördelas jämnt. Nuvarande lag ersätts' + (harData ? ', ett nytt spel startas och alla poäng tas bort.' : '.'),
+    innehall: el('div', { class: 'dform' }, el('label', {}, 'Deltagare', ta), el('label', {}, 'Antal lag', antal)),
+    knappar: [{ id: 'nej', text: 'Avbryt' }, { id: 'ok', text: 'Slumpa lag', klass: harData ? 'fara' : 'primar' }], fokus: ta
+  });
+  if (val !== 'ok') return;
+  const namn = ta.value.split(/[\n,;]+/).map(s => s.trim().slice(0, 40)).filter(Boolean);
+  const n = Math.round(klamp(antal.value, 2, 50, 2));
+  if (namn.length < n) {
+    await dialog({ titel: 'För få namn', text: 'Det behövs minst ' + n + ' namn för ' + n + ' lag. Du angav ' + namn.length + '.', knappar: [{ id: 'ok', text: 'OK', klass: 'primar' }] });
+    return slumpaDialog({ text: ta.value, antal: n });
+  }
+  blanda(namn);
+  const gamla = lagAktiva().map(l => ({ namn: l.namn, farg: l.farg }));
+  andra(() => {
+    nollstallSpel();
+    S.lag = []; S.medlemmar = [];
+    for (let i = 0; i < n; i++) {
+      const g = gamla[i];
+      S.lag.push({ id: uid('l'), namn: g ? g.namn : 'Lag ' + (i + 1), farg: g ? g.farg : ledigFarg() });
+    }
+    namn.forEach((nm, i) => S.medlemmar.push({ id: uid('m'), namn: nm, lagId: S.lag[i % n].id }));
+  });
+  ui.redo = null; visa('lag');
+  toast(namn.length + ' deltagare fördelades på ' + n + ' lag.');
+}
+function lagkort(l, i, lag, rad) {
+  const kort = el('section', { class: 'panel lagkort', css: fargCss(l) });
+  const namn = el('input', { class: 'falt lnamn', type: 'text', value: l.namn, maxlength: 40, 'aria-label': 'Lagnamn', placeholder: 'Lagnamn', 'data-k': 'ln:' + l.id });
+  namn.addEventListener('change', () => { andra(() => { l.namn = namn.value.trim(); }); visaSnart(); });
+  const farg = el('input', { type: 'color', value: l.farg, title: 'Välj lagfärg', 'aria-label': 'Lagfärg' });
+  farg.addEventListener('input', () => { kort.style.setProperty('--f', farg.value); kort.style.setProperty('--ft', textfarg(farg.value)); });
+  farg.addEventListener('change', () => { andra(() => { l.farg = farg.value; }); });
+  kort.append(el('div', { class: 'lhuvud' },
+    el('span', { class: 'lnr', text: i + 1, title: 'Plats i turordningen' }), namn, farg,
+    knapp('◀', () => flyttaLag(l.id, -1), 'liten ikon', { title: 'Flytta laget tidigare i turordningen', 'aria-label': 'Flytta laget tidigare', disabled: i === 0 }),
+    knapp('▶', () => flyttaLag(l.id, 1), 'liten ikon', { title: 'Flytta laget senare i turordningen', 'aria-label': 'Flytta laget senare', disabled: i === lag.length - 1 }),
+    knapp('🗑', () => taBortLag(l.id), 'liten ikon', { title: 'Ta bort laget', 'aria-label': 'Ta bort laget' })));
+  if (rad && (rad.omg || rad.just)) kort.append(el('p', { class: 'dampad liten-text', text: 'Poäng: ' + tal(rad.poang) + ' · ' + rad.omg + ' spelade omgångar' }));
+  const med = medlemmarI(l.id), nasta = med.length ? nastaSangare(l.id) : null;
+  med.forEach((m, mi) => {
+    const inp = el('input', { class: 'falt', type: 'text', value: m.namn, maxlength: 40, 'aria-label': 'Medlemmens namn', placeholder: 'Namn', 'data-k': 'mn:' + m.id });
+    inp.addEventListener('change', () => { andra(() => { m.namn = inp.value.trim(); }); });
+    const flytt = el('select', { class: 'falt', 'aria-label': 'Flytta medlemmen till ett annat lag' },
+      el('option', { value: '', text: 'Flytta till…' }),
+      lag.filter(x => x.id !== l.id).map(x => el('option', { value: x.id, text: lagNamn(x) })));
+    flytt.addEventListener('change', () => { if (flytt.value) flyttaMedlem(m.id, flytt.value); });
+    kort.append(el('div', { class: 'medrad' },
+      knapp('▲', () => ordnaMedlem(m.id, -1), 'liten ikon', { 'aria-label': 'Flytta upp', title: 'Flytta upp i sångordningen', disabled: mi === 0 }),
+      knapp('▼', () => ordnaMedlem(m.id, 1), 'liten ikon', { 'aria-label': 'Flytta ned', title: 'Flytta ned i sångordningen', disabled: mi === med.length - 1 }),
+      inp, m.id === nasta ? el('span', { title: 'Sjunger härnäst i laget', text: '🎤' }) : null, lag.length > 1 ? flytt : null,
+      knapp('✕', () => taBortMedlem(m.id), 'liten ikon', { 'aria-label': 'Ta bort medlemmen', title: 'Ta bort medlemmen' })));
+  });
+  if (!med.length) kort.append(el('p', { class: 'dampad liten-text', text: '⚠ Laget behöver minst en medlem som kan sjunga.' }));
+  const ny = el('input', { class: 'falt', type: 'text', maxlength: 40, placeholder: 'Ny medlem', 'aria-label': 'Namn på ny medlem', 'data-k': 'ny:' + l.id });
+  ny.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); laggTillMedlem(l.id, ny.value); } });
+  kort.append(el('div', { class: 'lagfot' }, ny, knapp('Lägg till', () => laggTillMedlem(l.id, ny.value), 'liten')));
+  return kort;
+}
+function ritaLag() {
+  const root = el('div'), lag = lagAktiva();
+  root.append(el('div', { class: 'vyrubrik' }, el('h2', { text: 'Lag' }),
+    el('div', { class: 'rad-knappar' }, knapp('＋ Lägg till lag', laggTillLag, 'primar'), knapp('🎲 Slumpa lag', () => slumpaDialog()))));
+  const h = startHinder();
+  root.append(el('p', { class: 'dampad', text: (h && lag.length ? '⚠ ' + h + ' ' : '') + 'Lagens ordning är turordningen. Medlemmarna sjunger i tur och ordning uppifrån – 🎤 visar vem som står på tur. Allt går att ändra mellan omgångarna.' }));
+  if (!lag.length) root.append(el('div', { class: 'panel' }, el('p', { text: 'Det finns inga lag än. Lägg till lag ett i taget, eller klistra in en namnlista med "Slumpa lag".' })));
+  const per = new Map(stallning().map(r => [r.lag.id, r]));
+  const nat = el('div', { class: 'rutnat' });
+  lag.forEach((l, i) => nat.append(lagkort(l, i, lag, per.get(l.id))));
+  root.append(nat);
+  return root;
+}
+
+/* ---------- 3. Bilder ---------- */
+function visaBildantal() {
+  const e = $('#bildantal'); if (!e) return;
+  const av = S.bilder.filter(b => !b.aktiv).length, sak = S.bilder.filter(b => b.saknas).length;
+  e.textContent = S.bilder.length + ' bilder · ' + (S.bilder.length - av) + ' påslagna · ' + av + ' avstängda · ' + sak + ' saknar fil';
+}
+function bildTraff(b) {
+  const f = ui.bildFilter;
+  if (f === 'pa' && !b.aktiv) return false;
+  if (f === 'av' && b.aktiv) return false;
+  if (f === 'saknas' && !b.saknas) return false;
+  if (f === 'utannamn' && b.namn) return false;
+  if (f === 'mednamn' && !b.namn) return false;
+  const q = ui.bildSok.trim().toLowerCase();
+  if (q && !(b.namn.toLowerCase().includes(q) || b.id.toLowerCase().includes(q))) return false;
+  return true;
+}
+function bildkort(b) {
+  const kort = el('div', { class: 'bildkort' + (b.aktiv ? '' : ' av') + (b.saknas ? ' saknas' : '') });
+  const img = el('img', { loading: 'lazy', decoding: 'async', alt: 'Artistbild ' + b.id });
+  let forsok = 0;
+  img.addEventListener('error', () => { if (++forsok <= 3) setTimeout(() => { if (img.isConnected) img.src = bildUrl(b); }, 1500 * forsok); });
+  if (!b.saknas) img.src = bildUrl(b);
+  const namn = el('input', { class: 'falt', type: 'text', value: b.namn, maxlength: 80, placeholder: 'Namn (valfritt)', 'aria-label': 'Artistens namn för ' + b.id });
+  namn.addEventListener('change', () => { const v = namn.value.trim(); if (v !== b.namn) andra(() => { b.namn = v; }); });
+  const kryss = el('input', { type: 'checkbox', checked: b.aktiv });
+  const kt = el('span', { text: b.aktiv ? 'Med i leken' : 'Avstängd' });
+  kryss.addEventListener('change', () => {
+    andra(() => { b.aktiv = kryss.checked; });
+    kort.classList.toggle('av', !b.aktiv); kt.textContent = b.aktiv ? 'Med i leken' : 'Avstängd'; visaBildantal();
+  });
+  kort.append(el('div', { class: 'tumme' }, img), el('div', { class: 'bid', text: b.id }), namn, el('label', { class: 'vaxel' }, kryss, kt));
+  return kort;
+}
+function fyllBildnat(nat) {
+  const lista = S.bilder.filter(bildTraff);
+  nat.replaceChildren(...lista.map(bildkort));
+  if (!lista.length) nat.append(el('p', { class: 'dampad', text: 'Inga bilder matchar filtret.' }));
+}
+function ritaBilder() {
+  const root = el('div'), nat = el('div', { class: 'bildnat' });
+  root.append(el('div', { class: 'vyrubrik' }, el('h2', { text: 'Bilder' }), el('div', { id: 'bildantal', class: 'dampad' })));
+  const filter = el('select', { class: 'falt', 'aria-label': 'Filtrera bilder' },
+    [['alla', 'Alla bilder'], ['pa', 'Påslagna'], ['av', 'Avstängda'], ['saknas', 'Filen saknas'], ['utannamn', 'Utan namn'], ['mednamn', 'Med namn']]
+      .map(([v, t]) => el('option', { value: v, text: t, selected: ui.bildFilter === v })));
+  filter.addEventListener('change', () => { ui.bildFilter = filter.value; fyllBildnat(nat); });
+  const sok = el('input', { class: 'falt', type: 'search', placeholder: 'Sök namn eller id', value: ui.bildSok, 'aria-label': 'Sök bland bilderna' });
+  sok.addEventListener('input', () => { ui.bildSok = sok.value; fyllBildnat(nat); });
+  root.append(el('div', { class: 'bildverktyg' }, filter, sok,
+    knapp('Slå på alla', () => { if (S.bilder.some(b => !b.aktiv)) andra(() => { for (const b of S.bilder) b.aktiv = true; }); visa(); }, 'liten')));
+  root.append(el('p', { class: 'dampad liten-text', text: 'Namn är valfria. Under spelet avslöjas namnet först när kortet har fått Rätt eller Pass.' }), el('p', { class: 'liten-text' }, el('a', { href: 'bildkallor.html', target: '_blank', rel: 'noopener', text: 'Bildkällor och licenser' })));
+  fyllBildnat(nat);
+  root.append(nat);
+  setTimeout(visaBildantal, 0);
+  return root;
+}
+
+/* ---------- 4. Redo ---------- */
+const TYPTEXT = { vanlig: 'Vanlig omgång', extra: 'Extraomgång', avgorande: 'Avgörande omgång' };
+function redoVal() {
+  const f = forslag(); if (!f) return null;
+  let r = ui.redo;
+  if (r) { const l = lagMed(r.lagId); if (!l || l.borttagen) r = null; }
+  if (!r) r = ui.redo = { lagId: f.lagId, sangareId: f.sangareId, typ: f.typ };
+  if (!medlemmarI(r.lagId).some(m => m.id === r.sangareId)) r.sangareId = nastaSangare(r.lagId);
+  return { r, f };
+}
+function hoppaOver() {
+  const v = redoVal(); if (!v) return;
+  const l = lagMed(v.r.lagId);
+  andra(() => {
+    if (S.pagaendeSpel.avgorandeKo.includes(l.id)) S.pagaendeSpel.avgorandeKo = S.pagaendeSpel.avgorandeKo.filter(x => x !== l.id);
+    else { S.turordning.hopp[l.id] = (S.turordning.hopp[l.id] || 0) + 1; S.turordning.sistaLagId = l.id; }
+  });
+  ui.redo = null; visa();
+  toast(lagNamn(l) + ' hoppades över.');
+}
+async function aterlaggKort() {
+  const ok = await bekrafta('Lägg tillbaka klarade kort?', 'Alla klarade kort läggs tillbaka i leken och leken blandas om. Poängen påverkas inte.', { ok: 'Lägg tillbaka och blanda' });
+  if (!ok) return;
+  andra(() => { S.pagaendeSpel.aterlagdVid = iso(); nyLek(); });
+  visa();
+}
+function avbrytNedrakning() {
+  if (!ui.nedrakning) return;
+  clearTimeout(ui.nedrakning.t); ui.nedrakning.lager.remove(); ui.nedrakning = null;
+}
+function startaNedrakning() {
+  if (ui.nedrakning || ui.vy !== 'redo' || dialogOppen()) return;
+  const h = startHinder(); if (h) { toast(h, true); return; }
+  const v = redoVal(); if (!v) return;
+  const r = v.r, l = lagMed(r.lagId), s = medlemMed(r.sangareId);
+  if (!s) { toast('Laget behöver minst en medlem.', true); return; }
+  if (kortKvar() === 0) { toast('Inga spelbara kort kvar i leken.', true); return; }
+  ljud.vack();
+  if (!S.lek.length) nyLek(); else stadaLek();
+  forladda();                                            // förladda de första korten under nedräkningen
+  const siffra = el('div', { class: 'siffra', text: '3' });
+  const lager = el('div', { class: 'nedrakning', role: 'alert' },
+    el('div', { class: 'info', text: 'Bara sångaren får se skärmen!' }), siffra,
+    el('div', { class: 'info' }, lagskylt(l), ' ', el('span', { text: '🎤 ' + medNamn(s) })),
+    knapp('Avbryt' + tips('(Esc)'), avbrytNedrakning));
+  document.body.append(lager);
+  ui.nedrakning = { lager, t: null };
+  let n = 3;
+  const steg = () => {
+    if (!ui.nedrakning) return;
+    if (n === 0) { avbrytNedrakning(); ljud.start(); startaOmgang(r.lagId, r.sangareId, r.typ); return; }
+    siffra.textContent = n; ljud.rakna(); n--;
+    ui.nedrakning.t = setTimeout(steg, 800);
+  };
+  steg();
+}
+function ritaRedo() {
+  rt.redoLas = performance.now() + 700;
+  const root = el('div');
+  const hinder = startHinder();
+  if (hinder) {
+    root.append(el('div', { class: 'panel', css: { 'max-width': '40rem', margin: '10vh auto', 'text-align': 'center' } },
+      el('h2', { text: 'Inte redo än' }), el('p', { text: hinder }),
+      el('div', { class: 'rad-knappar', css: { 'justify-content': 'center' } }, knapp('Gå till Lag', () => visa('lag'), 'primar'), knapp('Gå till Bilder', () => visa('bilder')))));
+    return root;
+  }
+  const v = redoVal(), r = v.r, f = v.f, sp = S.pagaendeSpel;
+  const l = lagMed(r.lagId), med = medlemmarI(l.id), s = medlemMed(r.sangareId);
+  const kvar = kortKvar(), lag = lagAktiva();
+  if (S.lek.length) forladda();                          // laddas i bakgrunden, visas aldrig här
+  if (sp.status === 'slut') root.append(el('div', { class: 'banner' }, el('span', { text: 'Spelet är avslutat. Du kan visa slutresultatet eller spela en extraomgång.' }), knapp('🏆 Slutresultat', () => visa('slut'), 'primar')));
+  else if (f.allaKlara) root.append(el('div', { class: 'banner' }, el('span', { text: 'Alla lag har spelat sina ' + S.installningar.omgangarPerLag + ' omgångar.' }), knapp('🏆 Visa slutresultat', visaSlut, 'primar')));
+  if (kvar === 0) root.append(el('div', { class: 'banner varning' }, el('span', { text: '⚠ Inga spelbara kort kvar i leken.' }), knapp('Lägg tillbaka klarade kort och blanda om', aterlaggKort, 'primar')));
+  const nr = turer(l.id) + 1;
+  const etikett = TYPTEXT[r.typ] + (r.typ === 'vanlig' ? ' · lagets omgång ' + nr + ' av ' + Math.max(nr, S.installningar.omgangarPerLag) : '');
+  const sida = el('div', { class: 'redo' },
+    el('div', { class: 'etikett', text: 'Nästa lag · ' + etikett }),
+    lagskylt(l),
+    el('div', { class: 'sangare', text: '🎤 ' + medNamn(s) + ' sjunger' }),
+    el('div', { class: 'vandbort', text: 'Bara sångaren får se skärmen!' }),
+    knapp('▶ Starta', startaNedrakning, 'primar startknapp', { disabled: kvar === 0, id: 'startknapp' }),
+    el('div', { class: 'dampad', text: (pek ? '' : 'Mellanslag, Enter eller PageDown startar · ') + S.installningar.tidPerOmgang + ' sekunder · ' + kvar + ' kort kvar i leken' }));
+  const vLag = el('select', { class: 'falt' }, lag.map(x => el('option', { value: x.id, text: lagNamn(x), selected: x.id === l.id })));
+  vLag.addEventListener('change', () => { ui.redo = { lagId: vLag.value, sangareId: nastaSangare(vLag.value), typ: r.typ }; visa(); });
+  const vSang = el('select', { class: 'falt' }, med.map(m => el('option', { value: m.id, text: medNamn(m), selected: m.id === r.sangareId })));
+  vSang.addEventListener('change', () => { r.sangareId = vSang.value; visa(); });
+  const vTyp = el('select', { class: 'falt' }, Object.keys(TYPTEXT).map(t => el('option', { value: t, text: TYPTEXT[t], selected: t === r.typ })));
+  vTyp.addEventListener('change', () => { r.typ = vTyp.value; visa(); });
+  sida.append(el('div', { class: 'panel val' },
+    el('label', {}, 'Lag', vLag), el('label', {}, 'Sångare', vSang), el('label', {}, 'Typ av omgång', vTyp),
+    knapp('Hoppa över laget', hoppaOver, 'liten', { title: 'Laget står över den här turen' }),
+    knapp('Föreslå igen', () => { ui.redo = null; visa(); }, 'liten', { title: 'Återgå till appens förslag' })));
+  root.append(sida);
+  return root;
+}
+
+/* ---------- 5. Spel ---------- */
+function pausruta(o) {
+  const sek = Math.ceil(tidKvar() / 1000);
+  return el('div', { class: 'paus' },
+    el('h2', { text: 'Paus' }),
+    el('p', { text: 'Bilden är dold. Klockan står still på ' + sek + ' sekunder.' }),
+    ui.natPaus ? el('p', { class: 'natvarning', text: '⚠ Bilden kunde inte laddas – kontrollera nätet. Klockan är stoppad och inget kort har gått förlorat.' }) : null,
+    ui.reloadPaus ? el('p', { class: 'dampad', text: 'Sidan laddades om – omgången fortsätter härifrån när du trycker på Fortsätt.' }) : null,
+    el('div', { class: 'rad-knappar', css: { 'justify-content': 'center' } },
+      knapp('▶ Fortsätt' + tips('(P)'), e => { e.currentTarget.blur(); fortsatt(); }, 'primar stor'),
+      knapp('Avsluta omgången nu', async () => {
+        if (await bekrafta('Avsluta omgången?', 'Omgången avslutas och poängen hittills räknas.', { ok: 'Avsluta omgången' })) avslutaOmgang('avbruten');
+      }),
+      knapp('Kasta omgången', async () => {
+        if (await bekrafta('Kasta omgången?', 'Omgången räknas inte alls. Korten läggs tillbaka i leken' + (o.handelser.length ? ' och omgångens ' + o.handelser.length + ' svar tas bort.' : '.'), { ok: 'Kasta omgången', fara: true })) kastaOmgang();
+      }, 'fara')));
+}
+function ritaSpel() {
+  const o = S.pagaendeSpel.omgang, l = lagMed(o.lagId), s = medlemMed(o.sangareId);
+  const ejFokus = { tabindex: -1 };
+  const fk = (fn) => e => { e.currentTarget.blur(); fn(); };
+  const tTal = el('div', { class: 'tal', text: '' }), tEnhet = el('div', { class: 'enhet', text: 'sekunder kvar' }), tStapel = el('i');
+  const timer = el('div', { class: 'timer', role: 'timer', 'aria-label': 'Tid kvar' }, tTal, tEnhet, el('div', { class: 'stapel' }, tStapel));
+  const pTal = el('div', { class: 'tal', text: '0' }), pDetalj = el('div', { class: 'detalj' });
+  const scen = el('div', { class: 'sp-scen' }), facit = el('div', { class: 'sp-facit', 'aria-live': 'polite', hidden: true });
+  const rattK = el('button', Object.assign({ type: 'button', class: 'svarknapp ratt', onclick: fk(() => svar('ratt')) }, ejFokus), '✓ Rätt', pek ? '' : el('small', { text: 'mellanslag · Enter' }));
+  const passK = el('button', Object.assign({ type: 'button', class: 'svarknapp pass', onclick: fk(() => svar('pass')) }, ejFokus), '✗ Pass', pek ? '' : el('small', { text: 'högerpil →' }));
+  const pausK = knapp('⏸ Paus' + tips('(P)'), fk(vaxlaPaus), '', ejFokus);
+  const angraK = knapp('↶ Ångra' + tips('(Z)'), fk(angra), '', ejFokus);
+  const root = el('div', { class: 'spel', css: fargCss(l) },
+    el('aside', { class: 'sp-sida sp-v' },
+      lagskylt(l, 'sp-lag'),
+      el('div', { class: 'sp-sangare' }, 'Sjunger', el('b', { text: medNamn(s) }), o.typ !== 'vanlig' ? el('span', { text: TYPTEXT[o.typ] }) : null),
+      facit,
+      el('div', { class: 'sp-poang' }, pTal, el('div', { class: 'enhet', text: 'poäng' }), pDetalj),
+      el('div', { class: 'sp-sma' }, pausK, angraK,
+        document.fullscreenEnabled ? knapp('⛶ Helskärm' + tips('(F)'), fk(helskarm), '', ejFokus) : null,
+        knapp('', fk(vaxlaLjud), '', Object.assign({ 'data-ljudknapp': '' }, ejFokus)))),
+    scen,
+    el('aside', { class: 'sp-sida sp-h' }, timer, el('div', { class: 'sp-svar' }, rattK, passK)));
+  sv = { o, tTal, tEnhet, tStapel, timer, pTal, pDetalj, scen, facit, rattK, passK, pausK, angraK, sek: null, notis: null, visad: null };
+  setTimeout(visaLjudknapp, 0);
+  return root;
+}
+function visaTid(ms) {
+  if (!sv) return;
+  const sek = Math.ceil(ms / 1000);
+  if (sv.sek !== sek) {
+    sv.sek = sek;
+    sv.tTal.textContent = sek;
+    const rod = sek <= 10;
+    sv.timer.classList.toggle('rod', rod);
+    sv.tEnhet.textContent = rod ? '⚠ sista sekunderna' : 'sekunder kvar';
+  }
+  sv.tStapel.style.transform = 'scaleX(' + Math.max(0, Math.min(1, ms / (sv.o.tidTotal * 1000))) + ')';
+}
+/* Avslöjar namnet på det senast besvarade kortet – aldrig på kortet som visas just nu. */
+function visaFacit(o) {
+  const h = o.handelser[o.handelser.length - 1], b = h ? bildMed(h.bildId) : null;
+  if (rt.pausad || !b || !b.namn || b.id === o.aktuelltKort) { sv.facit.hidden = true; sv.facit.replaceChildren(); return; }
+  const ratt = h.utfall === 'ratt';
+  sv.facit.className = 'sp-facit ' + (ratt ? 'ratt' : 'pass');
+  sv.facit.replaceChildren(el('div', { class: 'etik', text: ratt ? '✓ Rätt! Det var' : '✗ Pass. Det var' }),
+    el('img', { src: bildUrl(b), alt: '' }), el('div', { class: 'fnamn', text: b.namn }));
+  sv.facit.hidden = false;
+}
+function uppdateraSpel() {
+  const o = S.pagaendeSpel.omgang;
+  if (!o || ui.vy !== 'spel' || !sv) return;
+  sv.o = o;
+  const p = omgPoang(o);
+  sv.pTal.textContent = tal(p.poang);
+  sv.pDetalj.textContent = p.ratt + ' rätt · ' + p.pass + ' pass';
+  visaTid(tidKvar());
+  if (rt.pausad) {
+    sv.scen.replaceChildren(pausruta(o));                // bilden tas bort ur sidan helt under paus
+    sv.visad = null; sv.scen.classList.remove('laddar');
+  } else {
+    const im = laddaBild(o.aktuelltKort);
+    if (im && sv.visad !== im) {
+      sv.scen.replaceChildren(im); sv.visad = im;
+      const id = o.aktuelltKort; clearTimeout(sv.vantar);
+      sv.scen.classList.toggle('laddar', !bildKlar(id));
+      if (!bildKlar(id)) sv.vantar = setTimeout(() => { if (o.aktuelltKort === id) bytEllerPausa(); }, 1500);
+    }
+    forladda();                                          // de nästa bilderna laddas i förväg
+  }
+  visaFacit(o);
+  sv.rattK.disabled = sv.passK.disabled = rt.pausad;
+  sv.angraK.disabled = rt.pausad || !o.handelser.length;
+  sv.pausK.textContent = (rt.pausad ? '▶ Fortsätt' : '⏸ Paus') + tips('(P)');
+}
+function spelnotis(text) {
+  if (!sv) return;
+  if (sv.notis) sv.notis.remove();
+  const n = el('div', { class: 'spelnotis', text });
+  sv.notis = n;
+  sv.scen.append(n);
+  setTimeout(() => n.remove(), 1300);
+}
+
+/* ---------- 6. Omgångens resultat ---------- */
+function tumme(b) {
+  const t = el('div', { class: 'tumme' });
+  if (b && !b.saknas) t.append(el('img', { src: bildUrl(b), alt: b.namn ? b.namn : 'Artistbild', loading: 'lazy' }));
+  return t;
+}
+function ritaResultat() {
+  const root = el('div');
+  const o = hittaOmgang(ui.visadOmgang) || hittaOmgang(S.pagaendeSpel.senasteOmgangId) || S.omgangar[S.omgangar.length - 1];
+  if (!o) { root.append(el('div', { class: 'panel' }, el('p', { text: 'Det finns ingen spelad omgång att visa.' }), knapp('Till Spela', () => gaTill('redo'), 'primar'))); return root; }
+  ui.visadOmgang = o.id;
+  const l = lagMed(o.lagId), s = medlemMed(o.sangareId), p = omgPoang(o);
+  const orsak = { tid: '⏰ Tiden är ute!', kort: '🃏 Korten tog slut – omgången avslutades.', avbruten: 'Omgången avslutades i förtid.' }[o.orsak] || 'Omgången är klar.';
+  root.append(el('div', { class: 'vyrubrik' }, el('h2', { text: 'Omgångens resultat' }), el('div', { class: 'dampad', text: orsak + ' · ' + TYPTEXT[o.typ] })));
+  root.append(el('div', { class: 'reshuvud' },
+    lagskylt(l),
+    el('div', {}, el('div', { class: 'dampad', text: 'Sångare' }), el('div', { css: { 'font-size': '1.6rem', 'font-weight': '800' }, text: medNamn(s) })),
+    el('div', { class: 'stort', text: tal(p.poang) + ' poäng' }),
+    el('div', { class: 'dampad', text: p.ratt + ' rätt · ' + p.pass + ' pass' + (o.passAvdrag ? ' · avdrag ' + tal(o.passAvdrag) + ' per pass' : '') })));
+  if (o.handelser.length || o.slutkort) root.append(el('p', { class: 'dampad', text: 'Klicka på ett kort för att ändra mellan rätt och pass.' }));
+  else root.append(el('p', { text: 'Inga kort hann besvaras.' }));
+  const nat = el('div', { class: 'reskort' });
+  o.handelser.forEach((h, i) => {
+    const b = bildMed(h.bildId), ratt = h.utfall === 'ratt';
+    nat.append(el('button', { type: 'button', class: 'reskortknapp ' + (ratt ? 'ratt' : 'pass'), 'aria-pressed': String(ratt), title: 'Klicka för att ändra till ' + (ratt ? 'pass' : 'rätt'),
+      onclick: () => { vaxlaUtfall(o.id, i); visa(); } },
+      tumme(b), el('div', { class: 'utfall', text: ratt ? '✓ Rätt' : '✗ Pass' }), el('div', { class: 'namn', text: b && b.namn ? b.namn : '' })));
+  });
+  if (o.slutkort) {
+    const b = bildMed(o.slutkort);
+    nat.append(el('div', { class: 'reskortknapp slutkort' },
+      tumme(b), el('div', { class: 'utfall', text: '⏱ Hann inte' }), el('div', { class: 'namn', text: b && b.namn ? b.namn : '' }),
+      knapp('Räkna som rätt', () => { slutkortRatt(o.id); visa(); }, 'liten', { title: 'Om laget svarade rätt precis vid slutsignalen' })));
+  }
+  root.append(nat);
+  const rad = stallning().find(x => x.lag.id === o.lagId);
+  if (rad) root.append(el('p', { css: { 'font-size': '1.3rem', 'margin-top': '1rem' } }, 'Lagets ställning: ', el('b', { text: tal(rad.poang) + ' poäng' }), ' · plats ' + rad.plats + (rad.delad ? ' (delad)' : '')));
+  const f = forslag(), ko = S.pagaendeSpel.avgorandeKo.length;
+  const klart = f && f.allaKlara && !ko;
+  root.append(el('div', { class: 'rad-knappar', css: { 'margin-top': '1rem' } },
+    klart ? knapp('🏆 Visa slutresultat', visaSlut, 'primar stor') : knapp('Nästa omgång ▶', () => gaTill('redo'), 'primar stor'),
+    klart ? knapp('Extraomgång', () => gaTill('redo'), 'stor') : null,
+    knapp('Ställning', () => visa('stallning'), 'stor')));
+  return root;
+}
+
+/* ---------- 7. Ställning ---------- */
+async function justeraDialog(l) {
+  const p = el('input', { class: 'falt', type: 'number', step: '0.5', value: '1' });
+  const k = el('input', { class: 'falt', type: 'text', maxlength: 80, placeholder: 't.ex. bonus eller rättelse' });
+  const val = await dialog({
+    titel: 'Justera poäng', text: 'Lag: ' + lagNamn(l) + '\nAnge plus- eller minuspoäng. Justeringen sparas som en egen post i historiken.',
+    innehall: el('div', { class: 'dform' }, el('label', {}, 'Poäng (t.ex. 1 eller -1)', p), el('label', {}, 'Kommentar (valfri)', k)),
+    knappar: [{ id: 'nej', text: 'Avbryt' }, { id: 'ok', text: 'Spara justering', klass: 'primar' }], fokus: p, enter: 'ok'
+  });
+  if (val !== 'ok') return;
+  const n = Number(String(p.value).replace(',', '.'));
+  if (!isFinite(n) || n === 0) { toast('Ingen justering gjordes.'); return; }
+  andra(() => { S.justeringar.push({ id: uid('j'), lagId: l.id, poang: n, kommentar: k.value.trim(), tid: iso() }); });
+  visa();
+}
+function byggTopplista(rader, medKnappar) {
+  const max = Math.max(1, ...rader.map(r => r.poang));
+  const lista = el('div', { class: 'topplista', role: 'list', css: { '--n': String(Math.max(4, rader.length)) } });
+  for (const r of rader) {
+    lista.append(el('div', { class: 'tl-rad', role: 'listitem', 'data-plats': r.plats, css: fargCss(r.lag) },
+      el('div', { class: 'tl-plats', text: r.plats + (r.delad ? '=' : ''), title: r.delad ? 'Delad plats ' + r.plats : 'Plats ' + r.plats }),
+      el('div', { class: 'tl-namn' }, el('span', { class: 'fargprick' }), el('span', { text: lagNamn(r.lag), css: { overflow: 'hidden', 'text-overflow': 'ellipsis' } }),
+        el('small', { text: r.vanliga + '/' + S.installningar.omgangarPerLag + ' omg' + (r.delad ? ' · delad plats' : '') + (r.avg ? ' · avgörande ' + medTecken(r.avg) : '') })),
+      el('div', { class: 'tl-stapel' }, el('i', { css: { width: Math.max(0, r.poang / max * 100) + '%' } })),
+      el('div', { class: 'tl-poang' }, tal(r.poang), el('small', { text: 'p' })),
+      medKnappar ? knapp('± Justera', () => justeraDialog(r.lag), 'liten', { title: 'Justera lagets poäng manuellt' }) : el('span')));
+  }
+  if (!rader.length) lista.append(el('p', { class: 'dampad', text: 'Det finns inga lag än.' }));
+  return lista;
+}
+function ritaStallning() {
+  const root = el('div'), rader = stallning(), sp = S.pagaendeSpel;
+  root.append(el('div', { class: 'vyrubrik' }, el('h2', { text: 'Ställning' }),
+    el('div', { class: 'rad-knappar' },
+      knapp('Nästa omgång ▶', () => gaTill('redo'), 'primar'),
+      sp.status === 'slut' ? knapp('🏆 Slutresultat', () => visa('slut')) : knapp('🏁 Avsluta spelet och visa slutresultat', visaSlut, '', { disabled: !S.omgangar.length }))));
+  root.append(byggTopplista(rader, true));
+  // Statistik per sångare
+  const st = sangarstatistik();
+  const tab = el('table', { class: 'stat' }, el('thead', {}, el('tr', {},
+    el('th', { text: 'Sångare' }), el('th', { text: 'Lag nu' }), el('th', { class: 'n', text: 'Omgångar' }), el('th', { class: 'n', text: 'Rätt' }),
+    el('th', { class: 'n', text: 'Pass' }), el('th', { class: 'n', text: 'Poäng' }), el('th', { class: 'n', text: 'Snitt rätt' }), el('th', { class: 'n', text: 'Bästa omgång' }))));
+  const tb = el('tbody');
+  for (const r of st) {
+    const l = r.medlem ? lagMed(r.medlem.lagId) : null;
+    tb.append(el('tr', {}, el('td', { text: medNamn(r.medlem) }),
+      el('td', {}, l ? [el('span', { class: 'fargprick', css: fargCss(l) }), ' ', el('span', { text: lagNamn(l) })] : '–'),
+      el('td', { class: 'n', text: r.omg }), el('td', { class: 'n', text: r.ratt }), el('td', { class: 'n', text: r.pass }),
+      el('td', { class: 'n', text: tal(r.poang) }), el('td', { class: 'n', text: tal(r.ratt / r.omg) }), el('td', { class: 'n', text: r.bast })));
+  }
+  tab.append(tb);
+  root.append(el('section', { class: 'panel', css: { 'margin-top': '1.2rem' } }, el('h3', { text: 'Statistik per sångare' }),
+    st.length ? el('div', { class: 'tabellyta' }, tab) : el('p', { class: 'dampad', text: 'Ingen har sjungit än.' })));
+  // Historik
+  const poster = S.omgangar.map((o, i) => ({ typ: 'o', tid: o.slutadAt || o.startadAt, o, nr: i + 1 })).concat(S.justeringar.map(j => ({ typ: 'j', tid: j.tid, j })));
+  poster.sort((a, b) => (a.tid < b.tid ? 1 : a.tid > b.tid ? -1 : 0));
+  const hist = el('div', { class: 'historik' });
+  for (const x of poster) {
+    if (x.typ === 'o') {
+      const o = x.o, p = omgPoang(o), l = lagMed(o.lagId);
+      hist.append(el('div', { class: 'hist-rad', css: fargCss(l) },
+        el('span', { class: 'vad' }, el('b', { text: 'Omgång ' + x.nr + ' · ' + lagNamn(l) }), ' · ' , el('span', { text: '🎤 ' + medNamn(medlemMed(o.sangareId)) }),
+          el('span', { class: 'dampad', text: ' · ' + TYPTEXT[o.typ] + ' · ' + p.ratt + ' rätt, ' + p.pass + ' pass' })),
+        el('b', { text: medTecken(p.poang) + ' p' }),
+        knapp('Visa / rätta', () => { ui.visadOmgang = o.id; visa('resultat'); }, 'liten'),
+        knapp('Ta bort', async () => {
+          if (await bekrafta('Ta bort omgången?', 'Omgång ' + x.nr + ' (' + lagNamn(l) + ', ' + tal(p.poang) + ' poäng) tas bort ur historiken och korten läggs tillbaka i leken.', { ok: 'Ta bort omgången', fara: true })) { taBortOmgang(o.id); visa(); }
+        }, 'liten')));
+    } else {
+      const j = x.j, l = lagMed(j.lagId);
+      hist.append(el('div', { class: 'hist-rad', css: fargCss(l) },
+        el('span', { class: 'vad' }, el('b', { text: 'Justering · ' + lagNamn(l) }), j.kommentar ? el('span', { class: 'dampad', text: ' · ' + j.kommentar }) : null,
+          el('span', { class: 'dampad', text: ' · ' + datumText(j.tid) })),
+        el('b', { text: medTecken(j.poang) + ' p' }),
+        knapp('Ta bort', async () => {
+          if (await bekrafta('Ta bort justeringen?', 'Justeringen ' + medTecken(j.poang) + ' poäng för ' + lagNamn(l) + ' tas bort.', { ok: 'Ta bort justeringen', fara: true })) { andra(() => { S.justeringar = S.justeringar.filter(y => y.id !== j.id); }); visa(); }
+        }, 'liten')));
+    }
+  }
+  root.append(el('section', { class: 'panel', css: { 'margin-top': '1.2rem' } }, el('h3', { text: 'Historik' }),
+    poster.length ? hist : el('p', { class: 'dampad', text: 'Inga omgångar eller justeringar än.' })));
+  return root;
+}
+
+/* ---------- 8. Slutresultat ---------- */
+function startaAvgorande(lagIds) {
+  andra(() => { S.pagaendeSpel.avgorandeKo = lagIds.slice(); S.pagaendeSpel.status = 'pagar'; });
+  gaTill('redo');
+}
+function ritaSlut() {
+  const root = el('div'), rader = stallning();
+  root.append(el('div', { class: 'vyrubrik' }, el('h2', { text: 'Slutresultat' }),
+    el('div', { class: 'rad-knappar' },
+      knapp('Spela igen med samma lag', spelaIgen, 'primar'),
+      knapp('Tillbaka till spelet', () => { andra(() => { S.pagaendeSpel.status = 'pagar'; }); gaTill('redo'); }),
+      knapp('Ställning och statistik', () => visa('stallning')))));
+  if (!rader.length) { root.append(el('p', { text: 'Det finns inga lag.' })); return root; }
+  const grupp = n => rader.filter(r => r.plats === n);
+  const g1 = grupp(1);
+  const ordtal = { 1: '1:a', 2: '2:a', 3: '3:e' };
+  root.append(el('div', { class: 'vinnare', text: g1.length === 1 ? '🏆 ' + lagNamn(g1[0].lag) + ' vinner!' : '🏆 Delad seger: ' + g1.map(r => lagNamn(r.lag)).join(' & ') }));
+  const delad = [1, 2, 3].map(n => ({ n, g: grupp(n) })).find(x => x.g.length > 1);
+  if (delad) root.append(el('div', { class: 'banner' },
+    el('span', { text: 'Delad ' + ordtal[delad.n] + ' plats mellan ' + delad.g.map(r => lagNamn(r.lag)).join(', ') + ' (' + tal(delad.g[0].poang) + ' poäng var). Lagen delar placeringen – eller så avgör ni med en extraomgång per lag.' }),
+    knapp('⚡ Avgörande extraomgång', () => startaAvgorande(delad.g.map(r => r.lag.id)), 'primar')));
+  const pall = el('div', { class: 'pall' });
+  for (const n of [2, 1, 3]) {
+    const g = grupp(n); if (!g.length) continue;
+    pall.append(el('div', { class: 'pallsteg', 'data-plats': n },
+      el('div', { class: 'lagen' }, g.map(r => lagskylt(r.lag))),
+      el('div', { class: 'pp', text: tal(g[0].poang) + ' poäng' + (g[0].avg ? ' (avgörande ' + medTecken(g[0].avg) + ')' : '') }),
+      el('div', { class: 'block' }, n, el('small', { text: g.length > 1 ? 'delad plats' : 'plats' }))));
+  }
+  root.append(pall);
+  root.append(el('section', { class: 'panel' }, el('h3', { text: 'Alla lag' }), byggTopplista(rader, false)));
+  return root;
+}
+
+/* ---------- Tangenter ---------- */
+function arTextfalt(t) {
+  if (!t || !t.tagName) return false;
+  if (t.isContentEditable) return true;
+  const n = t.tagName;
+  if (n === 'TEXTAREA' || n === 'SELECT') return true;
+  if (n === 'INPUT') return !['checkbox', 'radio', 'button', 'submit', 'range', 'color', 'file'].includes(t.type);
+  return false;
+}
+const SPELTANGENTER = [' ', 'Enter', 'PageDown', 'PageUp', 'ArrowRight'];
+document.addEventListener('keydown', e => {
+  if (!S || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (ui.nedrakning) { e.preventDefault(); if (e.key === 'Escape') avbrytNedrakning(); return; }
+  if (dialogOppen() || arTextfalt(e.target)) return;
+  const k = e.key, liten = k.length === 1 ? k.toLowerCase() : k;
+  if (liten === 'f') { e.preventDefault(); if (!e.repeat) helskarm(); return; }
+  if (ui.vy === 'spel') {
+    const paKnapp = e.target && e.target.tagName === 'BUTTON' && (k === ' ' || k === 'Enter') && rt.pausad;   // knapparna i pausrutan ska gå att använda
+    if (paKnapp) return;
+    if (SPELTANGENTER.includes(k) || liten === 'p' || liten === 'z') e.preventDefault();
+    if (e.repeat) return;                                 // håll-nere räknas bara en gång
+    if (k === ' ' || k === 'Enter' || k === 'PageDown') svar('ratt');
+    else if (k === 'ArrowRight' || k === 'PageUp') svar('pass');
+    else if (liten === 'p') vaxlaPaus();
+    else if (liten === 'z') angra();
+    return;
+  }
+  if (ui.vy === 'redo') {
+    if (e.repeat) return;
+    const interaktiv = e.target && ['BUTTON', 'A', 'INPUT'].includes(e.target.tagName) && e.target.id !== 'startknapp';
+    if (k === 'PageDown' || ((k === ' ' || k === 'Enter') && !interaktiv)) {
+      e.preventDefault();
+      if (performance.now() < rt.redoLas) return;
+      startaNedrakning();
+    }
+  }
+});
+document.addEventListener('keyup', e => {
+  if (ui.vy === 'spel' && !dialogOppen() && !arTextfalt(e.target) && e.key === ' ' && !(rt.pausad && e.target && e.target.tagName === 'BUTTON')) e.preventDefault();
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && rt.kor) sparaTimer(tidKvar()); });
+window.addEventListener('pagehide', () => { if (rt.kor) sparaTimer(tidKvar()); });
+window.addEventListener('error', e => { try { toast('Ett oväntat fel inträffade: ' + (e.message || 'okänt fel'), true); } catch (x) { /* ignoreras */ } });
+
+/* ---------- Start av appen ---------- */
+$('#logga').addEventListener('click', () => gaTill('start'));
+$('#ljudknapp').setAttribute('data-ljudknapp', '');
+$('#ljudknapp').addEventListener('click', vaxlaLjud);
+$('#helskarmknapp').addEventListener('click', helskarm);
+$('#helskarmknapp').hidden = !document.fullscreenEnabled;
+
+async function init() {
+  if (!BILDER0.length) {                                 // bildlistan kom inte fram: rör inget som är sparat
+    $('#laser').textContent = 'Bildlistan kunde inte laddas. Kontrollera nätet och ladda om sidan. Ditt sparade spel är orört.';
+    return;
+  }
+  const text = lager.las(NYCKEL);
+  let trasig = false;
+  if (text) { try { S = normalisera(JSON.parse(text)); } catch (e) { trasig = true; lager.skriv(NYCKEL_TRASIG, text); } }
+  const hade = !!S;
+  if (!S) S = nyState();
+  const andrat = bildSynk();
+  if (andrat && hade) andra();
+  await efterLaddning();
+  visa();
+  if (trasig) toast('Det sparade spelet gick inte att läsa. En kopia har lagts undan och ett nytt spel har startats.', true);
+}
+init();
+
+})();
+</script>
+</body>
+</html>

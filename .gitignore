@@ -1,0 +1,5 @@
+# Exporterade spel innehåller namn på deltagare
+*.json
+*.pptx
+*.csv
+.DS_Store
